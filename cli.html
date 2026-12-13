@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CLI Reference (rk) — RegistrarKit</title>
+  <link rel="icon" href="favicon.ico" sizes="any" />
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <header class="site-nav">
+    <div class="nav-inner">
+      <a href="index.html" class="brand">
+        <span class="reg">registrar</span><span class="kit">kit</span>
+      </a>
+      <nav>
+        <ul class="nav-links">
+          <li><a href="index.html#features">Features</a></li>
+          <li><a href="index.html#registrars">Registrars</a></li>
+          <li><a href="quickstart.html">Quick Start</a></li>
+          <li><a href="cli.html" class="active">CLI</a></li>
+          <li><a href="docs.html">Docs</a></li>
+          <li><a href="https://github.com/emailabuse-net/registrarkit" target="_blank" rel="noopener">GitHub</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <div class="docs-layout">
+    <!-- Sticky Sidebar -->
+    <aside class="docs-sidebar">
+      <div class="docs-nav-group">
+        <div class="docs-nav-title">Overview</div>
+        <ul>
+          <li><a href="#synopsis">Synopsis &amp; Top-Level</a></li>
+          <li><a href="#global-options">Global &amp; Auth Options</a></li>
+          <li><a href="#credentials">Credential Management</a></li>
+        </ul>
+      </div>
+
+      <div class="docs-nav-group">
+        <div class="docs-nav-title">Command Groups</div>
+        <ul>
+          <li><a href="#account">capabilities &amp; balance</a></li>
+          <li><a href="#domains">domains</a></li>
+          <li><a href="#ns">ns (Nameservers)</a></li>
+          <li><a href="#dns">dns (Zones &amp; Records)</a></li>
+        </ul>
+      </div>
+
+      <div class="docs-nav-group">
+        <div class="docs-nav-title">Scripting</div>
+        <ul>
+          <li><a href="#output">JSON Output &amp; Exit Codes</a></li>
+        </ul>
+      </div>
+    </aside>
+
+    <!-- Main CLI Reference Body -->
+    <article class="docs-content">
+      <span class="badge badge-orange" style="margin-bottom: 0.65rem;">CLI REFERENCE &middot; rk</span>
+      <h1>The <code>rk</code> Command-Line Interface</h1>
+      <p>
+        Installing <code>registrarkit</code> provides the <code>rk</code> executable (also runnable
+        via <code>python -m registrarkit</code>). It exposes domain, nameserver, and DNS management
+        across all 26 supported registrars with aligned tabular output or <code>--json</code> for
+        shell pipelines.
+      </p>
+
+      <!-- 1. Synopsis -->
+      <h2 id="synopsis">Synopsis &amp; Top-Level Commands</h2>
+<pre><code>rk [-h | --help]
+rk [-V | --version]
+rk providers [--json]
+rk &lt;provider&gt; [options] &lt;capabilities | balance | domains | ns | dns&gt; ...</code>
+</pre>
+      <ul>
+        <li><strong><code>rk --version</code> / <code>-V</code>:</strong> Prints the installed <code>registrarkit</code> version.</li>
+        <li><strong><code>rk providers [--json]</code>:</strong> Lists all supported registrar keys.</li>
+        <li><strong><code>rk &lt;provider&gt; --help</code>:</strong> Displays full usage for provider-scoped commands.</li>
+      </ul>
+
+      <!-- 2. Global & Auth Options -->
+      <h2 id="global-options">Global &amp; Auth Options</h2>
+      <p>
+        These options are placed <strong>after</strong> <code>&lt;provider&gt;</code> and
+        <strong>before</strong> the command group (e.g., <code>rk porkbun --json domains list</code>):
+      </p>
+
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Option</th>
+            <th>Description</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>--json</code></td>
+            <td>Emit raw, pretty-printed JSON instead of tables or plain text.</td>
+          </tr>
+          <tr>
+            <td><code>-c</code>, <code>--credentials PATH</code></td>
+            <td>Path to credentials INI file (default: <code>~/.config/registrarkit/credentials.ini</code>).</td>
+          </tr>
+          <tr>
+            <td><code>--profile NAME</code></td>
+            <td>Section name inside the credentials INI file (defaults to <code>&lt;provider&gt;</code>).</td>
+          </tr>
+          <tr>
+            <td><code>-a</code>, <code>--auth KEY=VALUE</code></td>
+            <td>Pass an arbitrary keyword argument to <code>authenticate()</code> (repeatable; e.g., <code>-a sandbox=true</code>, <code>-a region=us</code>).</td>
+          </tr>
+          <tr>
+            <td><code>--api-key VALUE</code></td>
+            <td>Override <code>api_key</code>.</td>
+          </tr>
+          <tr>
+            <td><code>--api-secret VALUE</code></td>
+            <td>Override <code>api_secret</code>.</td>
+          </tr>
+          <tr>
+            <td><code>--api-token VALUE</code></td>
+            <td>Override <code>api_token</code>.</td>
+          </tr>
+          <tr>
+            <td><code>--username VALUE</code></td>
+            <td>Override <code>username</code> / reseller ID.</td>
+          </tr>
+          <tr>
+            <td><code>--password VALUE</code></td>
+            <td>Override <code>password</code>.</td>
+          </tr>
+          <tr>
+            <td><code>--client-ip VALUE</code></td>
+            <td>Override <code>client_ip</code> (e.g., Namecheap whitelisted IP).</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <!-- 3. Credential Management -->
+      <h2 id="credentials">Credential Management</h2>
+      <p>Credentials are evaluated in the following order (highest priority last):</p>
+      <ol>
+        <li><strong>INI file</strong> (<code>~/.config/registrarkit/credentials.ini</code> or <code>-c PATH</code>, section <code>[--profile]</code> or <code>[&lt;provider&gt;]</code>).</li>
+        <li><strong>Environment variables</strong> (<code>REGISTRARKIT_&lt;PROVIDER&gt;_&lt;FIELD&gt;</code>, e.g., <code>REGISTRARKIT_CLOUDFLARE_API_TOKEN</code>).</li>
+        <li><strong>Explicit CLI flags</strong> (<code>--api-key</code>, <code>--api-token</code>, <code>-a KEY=VALUE</code>, etc.).</li>
+      </ol>
+      <div class="callout">
+        <strong>Note:</strong> <code>rk &lt;provider&gt; capabilities</code> only lists the provider's API interface and does not load credentials or make network requests.
+      </div>
+	  
+	  <h3>Complete <code>credentials.ini</code> Template</h3>
+<p>
+  Download the commented template containing all 26 registrars:
+  <a href="credentials.ini" download="credentials.ini"><strong>credentials.ini</strong></a>
+</p>
+<pre><code>mkdir -p ~/.config/registrarkit
+curl -fsSL https://registrarkit.com/credentials.ini -o ~/.config/registrarkit/credentials.ini
+chmod 600 ~/.config/registrarkit/credentials.ini</code>
+</pre>
+<p>
+  Uncomment the section(s) you use, or define custom profile sections (e.g.,
+  <code>[porkbun-prod]</code>) and select them with <code>--profile porkbun-prod</code>.
+</p>
+
+<details>
+  <summary style="cursor: pointer; font-weight: 600; color: var(--accent-cyan); margin-bottom: 0.75rem;">
+    Expand full credentials.ini template (all 26 registrars)
+  </summary>
+<pre><code># RegistrarKit credentials template (all 26 supported registrars)
+# Default path: ~/.config/registrarkit/credentials.ini
+# Restrict read/write permissions to owner:
+# > chmod 600 ~/.config/registrarkit/credentials.ini
+#
+# Uncomment the section(s) you use and fill in your credentials.
+# Custom profile names (e.g. [porkbun-prod]) can be selected with --profile.
+
+#[centralnic]
+#username = your_username
+#password = your_password
+
+#[cloudflare]
+#api_token = your_api_token
+##account_id = optional_account_id
+
+#[dnsimple]
+#api_token = your_api_token
+##account_id = optional_account_id
+
+#[dynadot]
+#api_key = your_api_key
+
+#[enom]
+#username = your_username
+#password = your_password
+
+#[eurodns]
+#application = your_app_id
+#api_key = your_api_key
+
+#[gandi]
+#api_token = your_api_token
+
+#[gname]
+#api_key = your_api_key
+#api_secret = your_api_secret
+
+#[godaddy]
+#api_key = your_api_key
+#api_secret = your_api_secret
+
+#[hostinger]
+#api_token = your_api_token
+##api_key = alternative_to_api_token
+
+#[internet_bs]
+#api_key = your_api_key
+#password = your_password
+
+#[inwx]
+#username = your_username
+#password = your_password
+
+#[joker]
+#api_key = your_api_key
+##username = alternative_to_api_key
+##password = alternative_to_api_key
+
+#[name_com]
+#username = your_username
+#api_token = your_api_token
+
+#[namebright]
+#username = your_username
+#application = your_application_name
+#api_secret = your_api_secret
+
+#[namecheap]
+#username = your_username
+#api_key = your_api_key
+##client_ip = optional_whitelisted_ip
+
+#[namesilo]
+#api_key = your_api_key
+
+#[netim]
+#username = your_reseller_id
+#password = your_password
+##sandbox = false
+
+#[openprovider]
+#username = your_username
+#password = your_password
+
+#[opensrs]
+#username = your_username
+#api_key = your_api_key
+
+#[ovhcloud]
+#api_key = your_application_key
+#api_secret = your_application_secret
+#api_token = your_consumer_key
+## region: eu, us, or ca
+#region = eu
+
+#[porkbun]
+#api_key = pk1_
+#api_secret = sk1_
+
+#[realtimeregister]
+#api_key = your_api_key
+##username = optional_customer_handle
+##sandbox = false
+
+#[resellerclub]
+#username = your_reseller_id
+#api_key = your_api_key
+##sandbox = false
+
+#[route53]
+## All optional; omit to use standard AWS env vars / IAM role
+##api_key = your_aws_access_key_id
+##api_secret = your_aws_secret_access_key
+##api_token = optional_aws_session_token
+
+#[spaceship]
+#api_key = your_api_key
+#api_secret = your_api_secret
+</code>
+</pre>
+</details>
+
+      <!-- 4. Account & Capabilities -->
+      <h2 id="account"><code>capabilities</code> &amp; <code>balance</code></h2>
+<pre><code># List operations supported by the adapter (no auth required)
+rk porkbun capabilities
+
+# Show account balance (where supported by the registrar)
+rk namecheap balance</code>
+</pre>
+
+      <!-- 5. Domains -->
+      <h2 id="domains"><code>domains</code> — Domain Management</h2>
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Command</th>
+            <th>Description</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>domains list</code></td>
+            <td>List domains in the account (table columns: <code>DOMAIN</code>, <code>STATUS</code>, <code>EXPIRES</code>, <code>LOCKED</code>, <code>AUTO_RENEW</code>).</td>
+          </tr>
+          <tr>
+            <td><code>domains info &lt;domain&gt;</code></td>
+            <td>Show full canonical details for a single domain.</td>
+          </tr>
+          <tr>
+            <td><code>domains check &lt;domain...&gt;</code></td>
+            <td>Check availability and pricing for one or more domains.</td>
+          </tr>
+          <tr>
+            <td><code>domains lock &lt;domain&gt; on|off</code></td>
+            <td>Enable or disable registrar transfer lock.</td>
+          </tr>
+          <tr>
+            <td><code>domains privacy &lt;domain&gt; on|off</code></td>
+            <td>Enable or disable WHOIS privacy protection.</td>
+          </tr>
+          <tr>
+            <td><code>domains auth-code &lt;domain&gt;</code></td>
+            <td>Retrieve the EPP / transfer authorization code.</td>
+          </tr>
+        </tbody>
+      </table>
+<pre><code>rk porkbun domains list
+rk porkbun domains check example.com example.net example.org
+rk namecheap domains lock example.com on
+rk cloudflare --json domains info example.com</code>
+</pre>
+
+      <!-- 6. Nameservers -->
+      <h2 id="ns"><code>ns</code> — Nameserver Management</h2>
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Command</th>
+            <th>Description</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>ns list &lt;domain&gt;</code></td>
+            <td>List current authoritative nameservers.</td>
+          </tr>
+          <tr>
+            <td><code>ns set &lt;domain&gt; &lt;ns...&gt;</code></td>
+            <td>Replace the full nameserver set for a domain.</td>
+          </tr>
+          <tr>
+            <td><code>ns add &lt;domain&gt; &lt;ns&gt;</code></td>
+            <td>Append a nameserver to the existing set.</td>
+          </tr>
+          <tr>
+            <td><code>ns delete &lt;domain&gt; &lt;ns&gt;</code></td>
+            <td>Remove a nameserver from the existing set.</td>
+          </tr>
+        </tbody>
+      </table>
+<pre><code>rk spaceship ns list example.com
+rk spaceship ns set example.com ns1.example.net ns2.example.net</code>
+</pre>
+
+      <!-- 7. DNS -->
+      <h2 id="dns"><code>dns</code> — DNS Zones &amp; Records</h2>
+      <p>
+        Available for any registrar with <code>supports_dns = True</code>. If a registrar does not
+        support DNS management, <code>rk</code> exits immediately with an error.
+      </p>
+
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Command</th>
+            <th>Options &amp; Description</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>dns zones</code></td>
+            <td>List DNS zones hosted at the registrar.</td>
+          </tr>
+          <tr>
+            <td><code>dns list &lt;domain&gt;</code></td>
+            <td>List DNS records. Optional filters: <code>--type TYPE</code>, <code>--name NAME</code>.</td>
+          </tr>
+          <tr>
+            <td><code>dns add &lt;domain&gt;</code></td>
+            <td>Add a record. Required: <code>--type</code>, <code>--data</code>. Optional: <code>--name</code> (default <code>@</code>), <code>--ttl</code> (default <code>3600</code>), <code>--priority</code>, <code>--id</code>.</td>
+          </tr>
+          <tr>
+            <td><code>dns update &lt;domain&gt;</code></td>
+            <td>Update an existing record. Same flags as <code>dns add</code>.</td>
+          </tr>
+          <tr>
+            <td><code>dns upsert &lt;domain&gt;</code></td>
+            <td>Update if a matching <code>(name, type)</code> exists, otherwise add. Same flags as <code>dns add</code>.</td>
+          </tr>
+          <tr>
+            <td><code>dns delete &lt;domain&gt;</code></td>
+            <td>Delete matching records. Requires at least one of <code>--type</code>, <code>--name</code>, <code>--data</code>, or <code>--id</code>.</td>
+          </tr>
+          <tr>
+            <td><code>dns export &lt;domain&gt;</code></td>
+            <td>Export a BIND-style zone file to stdout (or JSON <code>{"domain", "zone"}</code> with <code>--json</code>).</td>
+          </tr>
+        </tbody>
+      </table>
+<pre><code># List MX records
+rk cloudflare dns list example.com --type MX
+
+# Add an MX record with priority
+rk cloudflare dns add example.com --type MX --name @ --data mail.example.com --priority 10 --ttl 3600
+
+# Upsert an A record
+rk porkbun dns upsert example.com --type A --name www --data 192.0.2.10 --ttl 300
+
+# Delete by type and name
+rk porkbun dns delete example.com --type TXT --name _acme-challenge
+
+# Export zone file
+rk route53 dns export example.com &gt; example.com.zone</code>
+</pre>
+
+      <!-- 8. Output & Exit Codes -->
+      <h2 id="output">JSON Output &amp; Exit Codes</h2>
+      <ul>
+        <li><strong>Exit Code <code>0</code>:</strong> Command succeeded.</li>
+        <li><strong>Exit Code <code>1</code>:</strong> Authentication failed, unsupported provider/operation, invalid arguments, or API error (written to <code>stderr</code> as <code>error: &lt;message&gt;</code>).</li>
+        <li><strong>Piping with <code>jq</code>:</strong> Pass <code>--json</code> before the command group to get stable, sorted-key JSON matching the canonical schemas in the <a href="docs.html#schemas">Library Manual</a>.</li>
+      </ul>
+<pre><code>rk porkbun --json domains list | jq -r '.[] | select(.locked == false) | .name'</code>
+</pre>
+    </article>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div><strong>RegistrarKit</strong> &middot; Unified Domain &amp; DNS Toolkit &middot; &copy; 2026 Threat InSites Inc DBA EmailAbuse.Net</div>
+      <div><a href="quickstart.html">Quick Start</a> &middot; <a href="docs.html">Library Docs</a> &middot; <a href="index.html">&larr; Back to Home</a></div>
+    </div>
+  </footer>
+
+</body>
+</html>

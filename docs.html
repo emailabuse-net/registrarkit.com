@@ -1,0 +1,831 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Documentation — RegistrarKit</title>
+  <link rel="icon" href="favicon.ico" sizes="any" />
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .data-table > tbody > tr.has-kwargs > td {
+      border-bottom: none;
+      padding-bottom: 0.45rem;
+    }
+    .data-table > tbody > tr.kwargs-row > td {
+      padding: 0 1.1rem 0.85rem;
+      background: var(--bg-base);
+    }
+    .kwargs-details {
+      margin: 0;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius);
+      padding: 0.45rem 0.85rem;
+    }
+    .kwargs-details summary {
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.86rem;
+      color: var(--accent-cyan);
+      list-style-position: inside;
+    }
+    .kwargs-details summary:hover {
+      color: var(--text-primary);
+    }
+    .kwargs-details[open] summary {
+      margin-bottom: 0.65rem;
+      padding-bottom: 0.45rem;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+    .kwargs-details ul {
+      margin-bottom: 0.25rem;
+      font-size: 0.88rem;
+    }
+    .kwargs-details .data-table {
+      margin-top: 0.25rem;
+      font-size: 0.84rem;
+    }
+    .kwargs-details .data-table th,
+    .kwargs-details .data-table td {
+      padding: 0.55rem 0.85rem;
+    }
+  </style>
+</head>
+<body>
+
+  <header class="site-nav">
+    <div class="nav-inner">
+      <a href="index.html" class="brand">
+        <span class="reg">registrar</span><span class="kit">kit</span>
+      </a>
+      <nav>
+        <ul class="nav-links">
+          <li><a href="index.html#features">Features</a></li>
+          <li><a href="index.html#registrars">Registrars</a></li>
+          <li><a href="index.html#compare">Compare</a></li>
+          <li><a href="quickstart.html">Quick Start</a></li>
+          <li><a href="cli.html">CLI</a></li>
+          <li><a href="docs.html" class="active">Docs</a></li>
+          <li><a href="https://github.com/emailabuse-net/registrarkit" target="_blank" rel="noopener">GitHub</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <div class="docs-layout">
+    <!-- Sticky Sidebar -->
+    <aside class="docs-sidebar">
+      <div class="docs-nav-group">
+        <div class="docs-nav-title">Core Concepts</div>
+        <ul>
+          <li><a href="#instantiation">Instantiation &amp; Tuples</a></li>
+          <li><a href="#capabilities">Capabilities</a></li>
+          <li><a href="#rate-limiting">Rate Limiting &amp; Retries</a></li>
+          <li><a href="#credentials">Credentials &amp; Profiles</a></li>
+        </ul>
+      </div>
+
+      <div class="docs-nav-group">
+        <div class="docs-nav-title">API Reference</div>
+        <ul>
+          <li><a href="#api-auth">Auth &amp; Account</a></li>
+          <li><a href="#api-domains">Domains &amp; Settings</a></li>
+          <li><a href="#api-contacts">Contacts / WHOIS</a></li>
+          <li><a href="#api-lifecycle">Registration &amp; Lifecycle</a></li>
+          <li><a href="#api-ns">Nameservers &amp; Glue</a></li>
+          <li><a href="#api-dns">DNS Zones &amp; Records</a></li>
+          <li><a href="#api-dnssec">DNSSEC</a></li>
+        </ul>
+      </div>
+
+      <div class="docs-nav-group">
+        <div class="docs-nav-title">Canonical Schemas</div>
+        <ul>
+          <li><a href="#schema-domaininfo">DomainInfo &amp; ContactInfo</a></li>
+          <li><a href="#schema-availabilityinfo">Availability, Pricing &amp; Lifecycle</a></li>
+          <li><a href="#schema-gluerecord">Glue, DNS &amp; DNSSEC</a></li>
+        </ul>
+      </div>
+
+      <div class="docs-nav-group">
+        <div class="docs-nav-title">Project</div>
+        <ul>
+          <li><a href="#disclaimer">Disclaimer &amp; License</a></li>
+        </ul>
+      </div>
+    </aside>
+
+    <!-- Main Documentation Body -->
+    <article class="docs-content">
+      <span class="badge badge-cyan" style="margin-bottom: 0.65rem;">DOCUMENTATION &middot; AGPLv3</span>
+      <h1>RegistrarKit Library Manual</h1>
+      <p>
+        <strong>RegistrarKit</strong> is a unified Python library for domain registrar and DNS
+        management (<a href="https://registrarkit.com">registrarkit.com</a>).
+        &copy; 2026 Threat InSites Inc DBA EmailAbuse.Net. Licensed under the GNU Affero General
+        Public License v3.0 (AGPLv3).
+      </p>
+      <p>
+        New to RegistrarKit? Start with the <a href="quickstart.html">Quick Start Guide</a>, or
+        see the <a href="cli.html">CLI Reference</a> for the <code>rk</code> command-line tool.
+      </p>
+
+      <!-- 1. Instantiation & Tuples -->
+      <h2 id="instantiation">Instantiation &amp; Tuple Error Handling</h2>
+      <p>
+        Load any supported registrar dynamically by key via <code>registrarkit.Registrar(name)</code>.
+        Adapters are lazily imported on instantiation so unused optional dependencies are never loaded.
+      </p>
+<pre><code>import registrarkit
+
+print(registrarkit.list_registrars())
+
+with registrarkit.Registrar("cloudflare") as reg:
+    ok, err = reg.authenticate(api_token="...")
+    if err:
+        raise SystemExit(f"auth failed: {err}")
+
+    domains, err = reg.get_domain_list()</code></pre>
+      <p>
+        Every API method returns a <code>(data, error)</code> tuple. On success, <code>error</code>
+        is <code>None</code>. On failure or unsupported operations, <code>error</code> is a
+        descriptive string (such as <code>"not_supported"</code>, <code>"not_authenticated"</code>,
+        or a provider error message). Using the context manager (<code>with ... as reg:</code>)
+        automatically closes the underlying <code>requests.Session</code> pool.
+      </p>
+      <div class="callout">
+        <strong>Optional Dependencies:</strong> Only three adapters require extra packages&mdash;<code>enom</code>
+        (<code>tldextract</code>), <code>namecheap</code> (<code>xmltodict</code>, <code>tldextract</code>),
+        and <code>route53</code> (<code>boto3</code>). See
+        <a href="quickstart.html#install">Quick Start &mdash; Install</a> for
+        <code>pip install "registrarkit[...]"</code> commands.
+      </div>
+
+      <!-- 2. Capabilities -->
+      <h2 id="capabilities">Runtime Capability Introspection</h2>
+      <p>
+        Not every registrar exposes every optional endpoint (such as account balance, bulk pricing,
+        or glue records). Call <code>reg.capabilities()</code> at runtime to check which operations
+        are implemented by the active adapter:
+      </p>
+<pre><code>caps = reg.capabilities()
+if "upsert_host" in caps:
+    ok, err = reg.upsert_host("example.com", type="TXT", name="_acme-challenge", data="token", ttl=60)</code></pre>
+
+      <!-- 3. Rate Limiting -->
+      <h2 id="rate-limiting">Rate Limiting &amp; Retries</h2>
+      <p>
+        Each adapter initializes a thread-safe <code>TokenBucket</code> tuned to its provider's
+        limits. When an API returns HTTP <code>429</code> or <code>503</code> with
+        <code>Retry-After</code> (delta seconds or HTTP-date) or <code>X-RateLimit-Reset</code>,
+        the cooldown is propagated to the shared bucket so concurrent threads pause automatically.
+      </p>
+<pre><code># Override pacing (e.g., burst of 5, then 1 request every 2 seconds)
+reg.set_rate_limit(capacity=5, refill_time=2.0)
+
+# Disable client-side rate limiting
+reg.set_rate_limit(0, 0)
+
+# Tune retry behavior
+reg.max_retries = 3      # Default: 3
+reg.max_delay = 60.0     # Bail out immediately if Retry-After exceeds 60s
+reg.timeout = 15         # HTTP timeout in seconds</code></pre>
+
+      <!-- 4. Credentials -->
+      <h2 id="credentials">Credentials &amp; Profiles</h2>
+      <p>
+        Use <code>registrarkit.load_credentials(provider, profile=None, path=None, use_env=True)</code>
+        to load credentials from an INI file (default: <code>~/.config/registrarkit/credentials.ini</code>)
+        with automatic environment variable overrides (<code>REGISTRARKIT_&lt;PROVIDER&gt;_&lt;FIELD&gt;</code>).
+      </p>
+<pre><code>from registrarkit import Registrar, load_credentials
+
+creds, err = load_credentials("porkbun", profile="porkbun-prod")
+if not err:
+    with Registrar("porkbun") as reg:
+        ok, err = reg.authenticate(**creds)</code></pre>
+
+      <!-- 5. API Reference -->
+      <h2 id="api-auth">API Reference: Auth &amp; Account</h2>
+      <p>
+        Authentication uses normalized keyword-only arguments (<code>username</code>,
+        <code>password</code>, <code>api_key</code>, <code>api_secret</code>,
+        <code>api_token</code>, <code>application</code>, <code>client_ip</code>, plus
+        provider-specific options such as <code>sandbox=False</code> or <code>region</code>).
+      </p>
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Method / Property</th>
+            <th>Returns</th>
+            <th>Description</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>capabilities()</code></td>
+            <td><code>set[str]</code></td>
+            <td>Return the set of method names supported by this adapter (only checks API library, no authentication needed).</td>
+          </tr>
+          <tr class="has-kwargs">
+            <td><code>authenticate(**kwargs)</code></td>
+            <td><code>(bool, err)</code></td>
+            <td>Authenticate against the registrar API using keyword-only credentials.</td>
+          </tr>
+          <tr class="kwargs-row">
+            <td colspan="3">
+              <details id="registrars" class="kwargs-details">
+                <summary>Provider-specific arguments (26 registrars)</summary>
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Key</th>
+                      <th>Registrar</th>
+                      <th><code>authenticate()</code> Arguments</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr><td><code>centralnic</code></td><td>CentralNic Reseller</td><td><code>username</code>, <code>password</code></td></tr>
+                    <tr><td><code>cloudflare</code></td><td>Cloudflare</td><td><code>api_token</code>, <code>account_id</code> <em>(optional)</em></td></tr>
+                    <tr><td><code>dnsimple</code></td><td>DNSimple</td><td><code>api_token</code>, <code>account_id</code> <em>(optional)</em></td></tr>
+                    <tr><td><code>dynadot</code></td><td>Dynadot</td><td><code>api_key</code></td></tr>
+                    <tr><td><code>enom</code></td><td>eNom</td><td><code>username</code>, <code>password</code></td></tr>
+                    <tr><td><code>eurodns</code></td><td>EuroDNS</td><td><code>application</code> <em>(or <code>app_id</code>)</em>, <code>api_key</code></td></tr>
+                    <tr><td><code>gandi</code></td><td>Gandi</td><td><code>api_token</code></td></tr>
+                    <tr><td><code>gname</code></td><td>Gname</td><td><code>api_key</code>, <code>api_secret</code></td></tr>
+                    <tr><td><code>godaddy</code></td><td>GoDaddy</td><td><code>api_key</code>, <code>api_secret</code></td></tr>
+                    <tr><td><code>hostinger</code></td><td>Hostinger</td><td><code>api_token</code> <em>(or <code>api_key</code>)</em></td></tr>
+                    <tr><td><code>internet_bs</code></td><td>Internet.bs</td><td><code>api_key</code>, <code>password</code></td></tr>
+                    <tr><td><code>inwx</code></td><td>INWX</td><td><code>username</code>, <code>password</code></td></tr>
+                    <tr><td><code>joker</code></td><td>Joker.com</td><td><code>api_key</code> <em>(or <code>username</code>, <code>password</code>)</em></td></tr>
+                    <tr><td><code>name_com</code></td><td>Name.com</td><td><code>username</code>, <code>api_token</code></td></tr>
+                    <tr><td><code>namebright</code></td><td>NameBright</td><td><code>username</code>, <code>application</code>, <code>api_secret</code></td></tr>
+                    <tr><td><code>namecheap</code></td><td>Namecheap</td><td><code>username</code>, <code>api_key</code>, <code>client_ip</code> <em>(optional)</em></td></tr>
+                    <tr><td><code>namesilo</code></td><td>NameSilo</td><td><code>api_key</code></td></tr>
+                    <tr><td><code>netim</code></td><td>Netim</td><td><code>username</code> <em>(Reseller ID)</em>, <code>password</code>, <code>sandbox</code> <em>(optional, default <code>False</code>)</em></td></tr>
+                    <tr><td><code>openprovider</code></td><td>Openprovider</td><td><code>username</code>, <code>password</code></td></tr>
+                    <tr><td><code>opensrs</code></td><td>OpenSRS (Tucows)</td><td><code>username</code>, <code>api_key</code></td></tr>
+                    <tr><td><code>ovhcloud</code></td><td>OVHcloud</td><td><code>api_key</code>, <code>api_secret</code>, <code>api_token</code>, <code>region</code> <em>(<code>eu</code>/<code>us</code>/<code>ca</code>)</em></td></tr>
+                    <tr><td><code>porkbun</code></td><td>Porkbun</td><td><code>api_key</code>, <code>api_secret</code></td></tr>
+                    <tr><td><code>realtimeregister</code></td><td>Realtime Register</td><td><code>api_key</code>, <code>username</code> <em>(or <code>customer</code>, optional)</em>, <code>sandbox</code> <em>(optional, default <code>False</code>)</em></td></tr>
+                    <tr><td><code>resellerclub</code></td><td>ResellerClub (LogicBoxes)</td><td><code>username</code> <em>(or <code>auth_userid</code>)</em>, <code>api_key</code>, <code>sandbox</code> <em>(optional, default <code>False</code>)</em></td></tr>
+                    <tr><td><code>route53</code></td><td>AWS Route 53</td><td><code>api_key</code>, <code>api_secret</code>, <code>api_token</code> <em>(all optional; falls back to AWS env/IAM)</em></td></tr>
+                    <tr><td><code>spaceship</code></td><td>Spaceship</td><td><code>api_key</code>, <code>api_secret</code></td></tr>
+                  </tbody>
+                </table>
+              </details>
+            </td>
+          </tr>
+          <tr>
+            <td><code>is_authenticated</code></td>
+            <td><code>bool</code></td>
+            <td>Property indicating whether <code>authenticate()</code> succeeded.</td>
+          </tr>
+          <tr>
+            <td><code>get_balance()</code></td>
+            <td><code>(dict, err)</code></td>
+            <td>Retrieve account balance and currency (optional; returns <code>"not_supported"</code> if unavailable).</td>
+          </tr>
+          <tr>
+            <td><code>set_rate_limit(capacity, refill_time)</code></td>
+            <td><code>None</code></td>
+            <td>Configure the <code>TokenBucket</code> rate limiter; pass <code>0, 0</code> to disable.</td>
+          </tr>
+          <tr>
+            <td><code>close()</code></td>
+            <td><code>None</code></td>
+            <td>Close the underlying HTTP session (called automatically on context manager exit).</td>
+          </tr>
+        </tbody>
+      </table>
+<pre><code>with registrarkit.Registrar("namecheap") as reg:
+    ok, err = reg.authenticate(username="user", api_key="key", client_ip="203.0.113.10")
+    bal, err = reg.get_balance()</code></pre>
+
+      <h2 id="api-domains">API Reference: Domains &amp; Settings</h2>
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Method</th>
+            <th>Returns</th>
+            <th>Description</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>get_domain_list()</code></td>
+            <td><code>(list[<a href="#schema-domaininfo">DomainInfo</a>], err)</code></td>
+            <td>List all domains in the account, automatically handling pagination.</td>
+          </tr>
+          <tr>
+            <td><code>get_domain_info(domain)</code></td>
+            <td><code>(<a href="#schema-domaininfo">DomainInfo</a>, err)</code></td>
+            <td>Fetch full canonical metadata for a single domain.</td>
+          </tr>
+          <tr>
+            <td><code>set_lock(domain, locked)</code></td>
+            <td><code>(bool, err)</code></td>
+            <td>Enable (<code>True</code>) or disable (<code>False</code>) registrar transfer lock.</td>
+          </tr>
+          <tr>
+            <td><code>set_auto_renew(domain, enabled)</code></td>
+            <td><code>(bool, err)</code></td>
+            <td>Enable or disable automatic domain renewal.</td>
+          </tr>
+          <tr>
+            <td><code>set_privacy(domain, enabled)</code></td>
+            <td><code>(bool, err)</code></td>
+            <td>Enable or disable WHOIS privacy protection.</td>
+          </tr>
+        </tbody>
+      </table>
+<pre><code>domains, err = reg.get_domain_list()
+info, err = reg.get_domain_info("example.com")
+
+ok, err = reg.set_lock("example.com", True)
+ok, err = reg.set_auto_renew("example.com", True)
+ok, err = reg.set_privacy("example.com", True)</code></pre>
+
+      <h2 id="api-contacts">API Reference: Contacts / WHOIS</h2>
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Method</th>
+            <th>Returns</th>
+            <th>Description</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>get_contacts(domain)</code></td>
+            <td><code>(dict[str, <a href="#schema-contactinfo">ContactInfo</a>], err)</code></td>
+            <td>Fetch WHOIS contacts keyed by role (<code>registrant</code>, <code>admin</code>, <code>tech</code>, <code>billing</code>).</td>
+          </tr>
+          <tr>
+            <td><code>set_contacts(domain, contacts)</code></td>
+            <td><code>(bool, err)</code></td>
+            <td>Update one or more contact roles using canonical <a href="#schema-contactinfo"><code>ContactInfo</code></a> dicts.</td>
+          </tr>
+        </tbody>
+      </table>
+<pre><code>contacts, err = reg.get_contacts("example.com")
+contacts["registrant"]["email"] = "hostmaster@example.com"
+ok, err = reg.set_contacts("example.com", {"registrant": contacts["registrant"]})</code></pre>
+
+      <h2 id="api-lifecycle">API Reference: Registration, Pricing &amp; Lifecycle</h2>
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Method</th>
+            <th>Returns</th>
+            <th>Description</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>check_domain(domain, **kwargs)</code></td>
+            <td><code>(<a href="#schema-availabilityinfo">AvailabilityInfo</a>, err)</code></td>
+            <td>Check availability, premium status, and registration price for a domain.</td>
+          </tr>
+          <tr>
+            <td><code>check_domains(domains, **kwargs)</code></td>
+            <td><code>(list[<a href="#schema-availabilityinfo">AvailabilityInfo</a>], err)</code></td>
+            <td>Batch availability check across a list of domains (uses bulk APIs where supported).</td>
+          </tr>
+          <tr>
+            <td><code>get_pricing(tld=None)</code></td>
+            <td><code>(<a href="#schema-pricinginfo">PricingInfo</a> | dict[str, <a href="#schema-pricinginfo">PricingInfo</a>], err)</code></td>
+            <td>Return register/renew/transfer pricing for a single <code>tld</code> (e.g., <code>"com"</code>) or full TLD table when <code>tld=None</code>.</td>
+          </tr>
+          <tr class="has-kwargs">
+            <td><code>register_domain(domain, years=1, **kwargs)</code></td>
+            <td><code>(dict, err)</code></td>
+            <td>Register a new domain. Common kwargs: <code>contacts</code>, <code>nameservers</code>, <code>auto_renew</code>, <code>privacy</code>.</td>
+          </tr>
+          <tr class="kwargs-row">
+            <td colspan="3">
+              <details class="kwargs-details">
+                <summary>Optional &amp; provider-specific kwargs for <code>register_domain()</code></summary>
+                <ul>
+                  <li><strong>Common:</strong> <code>contacts</code>, <code>nameservers</code>, <code>auto_renew</code>, <code>privacy</code>, <code>promo_code</code> (<code>namecheap</code>, <code>namesilo</code>)</li>
+                  <li><strong><code>gname</code>:</strong> <code>template_id</code>, <code>premium_price</code></li>
+                  <li><strong><code>godaddy</code>:</strong> <code>consent</code></li>
+                  <li><strong><code>hostinger</code>:</strong> <code>item_id</code></li>
+                  <li><strong><code>netim</code>:</strong> <code>id_owner</code> <em>(or <code>registrant</code>)</em>, <code>id_admin</code>, <code>id_tech</code>, <code>id_billing</code></li>
+                  <li><strong><code>opensrs</code>:</strong> <code>handle</code> <em>(default <code>"process"</code>)</em>, <code>reg_username</code>, <code>reg_password</code></li>
+                  <li><strong><code>realtimeregister</code>:</strong> <code>customer</code>, <code>registrant</code></li>
+                  <li><strong><code>resellerclub</code>:</strong> <code>customer_id</code>, <code>reg_contact_id</code>, <code>admin_contact_id</code>, <code>tech_contact_id</code>, <code>billing_contact_id</code>, <code>invoice_option</code> <em>(default <code>"NoInvoice"</code>)</em></li>
+                </ul>
+              </details>
+            </td>
+          </tr>
+          <tr class="has-kwargs">
+            <td><code>renew_domain(domain, years=1, **kwargs)</code></td>
+            <td><code>(<a href="#schema-renewalinfo">RenewalInfo</a>, err)</code></td>
+            <td>Renew an existing domain for <code>years</code> (default: <code>1</code>).</td>
+          </tr>
+          <tr class="kwargs-row">
+            <td colspan="3">
+              <details class="kwargs-details">
+                <summary>Optional &amp; provider-specific kwargs for <code>renew_domain()</code></summary>
+                <ul>
+                  <li><strong>Common:</strong> <code>promo_code</code> (<code>namecheap</code>, <code>namesilo</code>)</li>
+                  <li><strong><code>centralnic</code>, <code>inwx</code>:</strong> <code>expiration</code></li>
+                  <li><strong><code>dnsimple</code>, <code>gname</code>:</strong> <code>premium_price</code></li>
+                  <li><strong><code>dynadot</code>:</strong> <code>currency</code></li>
+                  <li><strong><code>joker</code>, <code>route53</code>:</strong> <code>current_expiry_year</code> <em>(auto-fetched on <code>route53</code> if omitted)</em></li>
+                  <li><strong><code>name_com</code>:</strong> <code>purchase_price</code></li>
+                  <li><strong><code>opensrs</code>:</strong> <code>current_expiry_year</code>, <code>handle</code> <em>(default <code>"process"</code>)</em>, <code>auto_renew</code></li>
+                  <li><strong><code>resellerclub</code>:</strong> <code>invoice_option</code> <em>(default <code>"NoInvoice"</code>)</em></li>
+                  <li><strong><code>spaceship</code>:</strong> <code>current_expiration_date</code></li>
+                </ul>
+              </details>
+            </td>
+          </tr>
+          <tr>
+            <td><code>get_auth_code(domain)</code></td>
+            <td><code>(str, err)</code></td>
+            <td>Retrieve the EPP / transfer authorization code.</td>
+          </tr>
+          <tr class="has-kwargs">
+            <td><code>transfer_domain(domain, auth_code, **kwargs)</code></td>
+            <td><code>(<a href="#schema-transferinfo">TransferInfo</a>, err)</code></td>
+            <td>Initiate an inbound domain transfer using its EPP <code>auth_code</code>.</td>
+          </tr>
+          <tr class="kwargs-row">
+            <td colspan="3">
+              <details class="kwargs-details">
+                <summary>Optional &amp; provider-specific kwargs for <code>transfer_domain()</code></summary>
+                <ul>
+                  <li><strong>Common:</strong> <code>years</code> <em>(default <code>1</code>)</em>, <code>contacts</code>, <code>nameservers</code>, <code>auto_renew</code>, <code>privacy</code>, <code>promo_code</code> (<code>namecheap</code>, <code>namesilo</code>)</li>
+                  <li><strong><code>dnsimple</code>:</strong> <code>registrant_id</code>, <code>premium_price</code></li>
+                  <li><strong><code>gname</code>:</strong> <code>premium_price</code></li>
+                  <li><strong><code>godaddy</code>:</strong> <code>consent</code></li>
+                  <li><strong><code>hostinger</code>:</strong> <code>should_keep_ns</code> <em>(default <code>True</code>)</em>, <code>domain_contacts</code></li>
+                  <li><strong><code>name_com</code>:</strong> <code>purchase_price</code></li>
+                  <li><strong><code>netim</code>:</strong> <code>id_owner</code> <em>(or <code>registrant</code>)</em>, <code>id_admin</code>, <code>id_tech</code>, <code>id_billing</code></li>
+                  <li><strong><code>opensrs</code>:</strong> <code>handle</code> <em>(default <code>"process"</code>)</em>, <code>reg_username</code>, <code>reg_password</code></li>
+                  <li><strong><code>realtimeregister</code>:</strong> <code>customer</code>, <code>registrant</code></li>
+                  <li><strong><code>resellerclub</code>:</strong> <code>customer_id</code>, <code>reg_contact_id</code>, <code>admin_contact_id</code>, <code>tech_contact_id</code>, <code>billing_contact_id</code>, <code>invoice_option</code> <em>(default <code>"NoInvoice"</code>)</em></li>
+                </ul>
+              </details>
+            </td>
+          </tr>
+          <tr>
+            <td><code>get_transfer_status(domain)</code></td>
+            <td><code>(<a href="#schema-transferinfo">TransferInfo</a>, err)</code></td>
+            <td>Check the current status of an in-progress domain transfer.</td>
+          </tr>
+        </tbody>
+      </table>
+<pre><code>avail, err = reg.check_domains(["example.com", "example.net"])
+prices, err = reg.get_pricing(tld="com")
+
+res, err = reg.register_domain("newdomain.com", years=1, contacts=contacts, privacy=True)
+ren, err = reg.renew_domain("example.com", years=2)
+
+code, err = reg.get_auth_code("example.com")
+trn, err = reg.transfer_domain("moving.com", auth_code="EPP-1234", contacts=contacts)
+status, err = reg.get_transfer_status("moving.com")</code></pre>
+
+      <h2 id="api-ns">API Reference: Nameservers &amp; Glue Records</h2>
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Method</th>
+            <th>Returns</th>
+            <th>Description</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>get_ns_list(domain)</code></td>
+            <td><code>(list[str], err)</code></td>
+            <td>Return the domain's current authoritative nameservers (lowercase, no trailing dot).</td>
+          </tr>
+          <tr>
+            <td><code>set_ns_list(domain, nameservers)</code></td>
+            <td><code>(bool, err)</code></td>
+            <td>Replace the full nameserver set for a domain.</td>
+          </tr>
+          <tr>
+            <td><code>set_default_ns(domain)</code></td>
+            <td><code>(bool, err)</code></td>
+            <td>Reset the domain to the registrar's default DNS nameservers.</td>
+          </tr>
+          <tr>
+            <td><code>add_ns(domain, nameserver)</code></td>
+            <td><code>(bool, err)</code></td>
+            <td>Append a nameserver to the existing list (idempotent).</td>
+          </tr>
+          <tr>
+            <td><code>delete_ns(domain, nameserver)</code></td>
+            <td><code>(bool, err)</code></td>
+            <td>Remove a nameserver from the existing list.</td>
+          </tr>
+          <tr>
+            <td><code>get_glue_records(domain)</code></td>
+            <td><code>(list[<a href="#schema-gluerecord">GlueRecord</a>], err)</code></td>
+            <td>List child nameserver glue records (host + IPv4/IPv6 addresses).</td>
+          </tr>
+          <tr>
+            <td><code>add_glue_record(domain, host, ips)</code></td>
+            <td><code>(bool, err)</code></td>
+            <td>Create or update a glue record (e.g., <code>host="ns1.example.com"</code>, <code>ips=["192.0.2.1"]</code>).</td>
+          </tr>
+          <tr>
+            <td><code>delete_glue_record(domain, host)</code></td>
+            <td><code>(bool, err)</code></td>
+            <td>Delete a glue record for <code>host</code>.</td>
+          </tr>
+        </tbody>
+      </table>
+<pre><code>ns_list, err = reg.get_ns_list("example.com")
+ok, err = reg.set_ns_list("example.com", ["ns1.example.net", "ns2.example.net"])
+ok, err = reg.add_ns("example.com", "ns3.example.net")
+ok, err = reg.delete_ns("example.com", "ns3.example.net")
+
+ok, err = reg.add_glue_record("example.com", "ns1.example.com", ["192.0.2.1", "2001:db8::1"])
+glue, err = reg.get_glue_records("example.com")</code></pre>
+
+      <h2 id="api-dns">API Reference: DNS Zones &amp; Records</h2>
+      <p>
+        Record methods accept normalized keyword arguments: <code>type</code> (default <code>"A"</code>
+        on <code>upsert_host</code>), <code>name</code> (default <code>"@"</code> for apex, relative to
+        domain), <code>data</code>, <code>ttl</code> (default <code>3600</code>), <code>priority</code>
+        (for <code>MX</code>/<code>SRV</code>), and <code>id</code>.
+      </p>
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Method</th>
+            <th>Returns</th>
+            <th>Description</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>get_zone_list()</code></td>
+            <td><code>(list[str], err)</code></td>
+            <td>List DNS zones hosted at the registrar.</td>
+          </tr>
+          <tr class="has-kwargs">
+            <td><code>create_zone(domain, **kwargs)</code></td>
+            <td><code>(bool, err)</code></td>
+            <td>Create a hosted DNS zone for <code>domain</code>.</td>
+          </tr>
+          <tr class="kwargs-row">
+            <td colspan="3">
+              <details class="kwargs-details">
+                <summary>Provider-specific kwargs for <code>create_zone()</code></summary>
+                <ul>
+                  <li><strong><code>cloudflare</code>:</strong> <code>zone_type</code> <em>(default <code>"full"</code>)</em>, <code>account_id</code></li>
+                  <li><strong><code>gandi</code>:</strong> <code>zone_uuid</code></li>
+                  <li><strong><code>inwx</code>:</strong> <code>type</code> <em>(default <code>"MASTER"</code>)</em>, <code>nameservers</code>, <code>soa_email</code></li>
+                  <li><strong><code>openprovider</code>:</strong> <code>type</code> <em>(default <code>"master"</code>)</em></li>
+                  <li><strong><code>realtimeregister</code>:</strong> <code>service</code> <em>(default <code>"BASIC"</code>)</em>, <code>master</code> <em>(default <code>False</code>)</em></li>
+                  <li><strong><code>route53</code>:</strong> <code>caller_reference</code>, <code>comment</code></li>
+                </ul>
+              </details>
+            </td>
+          </tr>
+          <tr>
+            <td><code>delete_zone(domain)</code></td>
+            <td><code>(bool, err)</code></td>
+            <td>Delete a hosted DNS zone.</td>
+          </tr>
+          <tr>
+            <td><code>get_host_list(domain, **filters)</code></td>
+            <td><code>(list[<a href="#schema-dnsrecord">DNSRecord</a>], err)</code></td>
+            <td>List DNS records. Optional filters: <code>id</code>, <code>type</code>, <code>name</code>, <code>data</code>, <code>ttl</code>, <code>priority</code>.</td>
+          </tr>
+          <tr class="has-kwargs">
+            <td><code>add_host(domain, **kwargs)</code></td>
+            <td><code>(bool, err)</code></td>
+            <td>Add a DNS record (<code>type</code>, <code>name="@"</code>, <code>data</code>, <code>ttl=3600</code>, <code>priority=None</code>).</td>
+          </tr>
+          <tr class="kwargs-row">
+            <td colspan="3">
+              <details class="kwargs-details">
+                <summary>Optional &amp; provider-specific kwargs for <code>add_host()</code></summary>
+                <ul>
+                  <li><strong>Common:</strong> <code>type</code> <em>(default <code>"A"</code>)</em>, <code>name</code> <em>(default <code>"@"</code>)</em>, <code>data</code>, <code>ttl</code>, <code>priority</code></li>
+                  <li><strong><code>cloudflare</code>:</strong> <code>proxied</code> <em>(default <code>False</code>)</em></li>
+                  <li><strong><code>gname</code>:</strong> <code>router</code> <em>(default <code>"0"</code>)</em></li>
+                </ul>
+              </details>
+            </td>
+          </tr>
+          <tr class="has-kwargs">
+            <td><code>update_host(domain, **kwargs)</code></td>
+            <td><code>(bool, err)</code></td>
+            <td>Update an existing DNS record by <code>id</code> or matching <code>(name, type)</code>.</td>
+          </tr>
+          <tr class="kwargs-row">
+            <td colspan="3">
+              <details class="kwargs-details">
+                <summary>Optional &amp; provider-specific kwargs for <code>update_host()</code></summary>
+                <ul>
+                  <li><strong>Common:</strong> <code>id</code>, <code>type</code>, <code>name</code> <em>(default <code>"@"</code>)</em>, <code>data</code>, <code>ttl</code>, <code>priority</code>, <code>old_data</code> <em>(when updating without <code>id</code>)</em></li>
+                  <li><strong><code>cloudflare</code>:</strong> <code>proxied</code> <em>(default <code>False</code>)</em></li>
+                  <li><strong><code>gandi</code>, <code>route53</code>:</strong> <code>old_priority</code> <em>(when updating with <code>old_data</code>)</em></li>
+                  <li><strong><code>gname</code>:</strong> <code>router</code> <em>(default <code>"0"</code>)</em></li>
+                  <li><strong><code>resellerclub</code>:</strong> <code>current_data</code></li>
+                </ul>
+              </details>
+            </td>
+          </tr>
+          <tr>
+            <td><code>upsert_host(domain, **kwargs)</code></td>
+            <td><code>(bool, err)</code></td>
+            <td>Update if a record matching <code>(name, type)</code> exists, otherwise call <code>add_host()</code>.</td>
+          </tr>
+          <tr>
+            <td><code>delete_host(domain, **filters)</code></td>
+            <td><code>(bool, err)</code></td>
+            <td>Delete records matching the provided filters (<code>id</code>, <code>type</code>, <code>name</code>, <code>data</code>).</td>
+          </tr>
+          <tr>
+            <td><code>export_zone(domain)</code></td>
+            <td><code>(str, err)</code></td>
+            <td>Export all records for <code>domain</code> as a BIND-style zone file string.</td>
+          </tr>
+        </tbody>
+      </table>
+<pre><code>zones, err = reg.get_zone_list()
+mx_records, err = reg.get_host_list("example.com", type="MX")
+
+ok, err = reg.add_host("example.com", type="MX", name="@", data="mail.example.com", priority=10, ttl=3600)
+ok, err = reg.upsert_host("example.com", type="A", name="www", data="192.0.2.10", ttl=300)
+ok, err = reg.delete_host("example.com", type="TXT", name="_acme-challenge")
+
+zone_text, err = reg.export_zone("example.com")</code></pre>
+
+      <h2 id="api-dnssec">API Reference: DNSSEC</h2>
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Method</th>
+            <th>Returns</th>
+            <th>Description</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>get_dnssec(domain)</code></td>
+            <td><code>(list[<a href="#schema-dnssecrecord">DNSSECRecord</a>], err)</code></td>
+            <td>List active DS records published at the registrar.</td>
+          </tr>
+          <tr>
+            <td><code>set_dnssec(domain, enabled=True)</code></td>
+            <td><code>(bool, err)</code></td>
+            <td>Toggle managed DNSSEC signing on registrars that automate DS management.</td>
+          </tr>
+          <tr>
+            <td><code>add_dnssec(domain, key_tag, algorithm, digest_type, digest)</code></td>
+            <td><code>(bool, err)</code></td>
+            <td>Publish a DS record (e.g., algorithm <code>13</code>, digest type <code>2</code> for SHA-256).</td>
+          </tr>
+          <tr>
+            <td><code>delete_dnssec(domain, key_tag=None, digest=None)</code></td>
+            <td><code>(bool, err)</code></td>
+            <td>Remove DS record(s) matching <code>key_tag</code> and/or <code>digest</code>.</td>
+          </tr>
+        </tbody>
+      </table>
+<pre><code>ds_records, err = reg.get_dnssec("example.com")
+ok, err = reg.add_dnssec("example.com", key_tag=2371, algorithm=13, digest_type=2, digest="1F987CC6...")
+ok, err = reg.delete_dnssec("example.com", key_tag=2371)</code></pre>
+
+      <!-- 6. Canonical Schemas -->
+      <h2 id="schemas">Canonical Schemas</h2>
+      <p>
+        All adapters normalize provider-specific payloads into shared canonical dictionaries at the
+        adapter boundary. Type definitions are provided as <code>TypedDict</code> classes in
+        <code>registrarkit.registrarkit</code>; runtime values are plain Python <code>dict</code>s.
+        Timestamps are normalized to UTC ISO-8601 strings (<code>YYYY-MM-DDTHH:MM:SSZ</code>) or
+        <code>None</code>, and domain/host names are lowercased without trailing dots.
+      </p>
+
+      <h3 id="schema-domaininfo"><code>DomainInfo</code> &mdash; <code>get_domain_list()</code>, <code>get_domain_info()</code></h3>
+<pre><code>{
+    "id": "12345",
+    "name": "example.com",
+    "status": "active",
+    "created": "2024-01-15T00:00:00Z",
+    "expires": "2027-01-15T00:00:00Z",
+    "locked": True,
+    "auto_renew": True,
+    "privacy": True,
+    "using_registrar_dns": False,
+    "nameservers": ["ns1.example.net", "ns2.example.net"],
+}</code></pre>
+
+      <h3 id="schema-contactinfo"><code>ContactInfo</code> &mdash; <code>get_contacts()</code>, <code>set_contacts()</code></h3>
+      <p>
+        <code>get_contacts()</code> returns a role mapping (<code>registrant</code>, <code>admin</code>,
+        <code>tech</code>, <code>billing</code>) where each value is a <code>ContactInfo</code> dict:
+      </p>
+<pre><code>{
+    "id": "1001",
+    "first_name": "Jane",
+    "last_name": "Doe",
+    "org": "Example Inc.",
+    "email": "hostmaster@example.com",
+    "phone": "+1.5555550100",
+    "fax": "",
+    "address1": "123 Main St",
+    "address2": "Suite 400",
+    "city": "Seattle",
+    "state": "WA",
+    "postal_code": "98101",
+    "country": "US",
+}</code></pre>
+
+      <h3 id="schema-availabilityinfo"><code>AvailabilityInfo</code> &mdash; <code>check_domain()</code>, <code>check_domains()</code></h3>
+<pre><code>{
+    "name": "example.com",
+    "available": True,
+    "premium": False,
+    "price": 10.99,
+    "currency": "USD",
+}</code></pre>
+
+      <h3 id="schema-pricinginfo"><code>PricingInfo</code> &mdash; <code>get_pricing()</code></h3>
+<pre><code># Single TLD (get_pricing(tld="com")); bulk calls return dict[str, PricingInfo]
+{
+    "register": 10.99,
+    "renew": 10.99,
+    "transfer": 10.99,
+    "currency": "USD",
+}</code></pre>
+
+      <h3 id="schema-renewalinfo"><code>RenewalInfo</code> &mdash; <code>renew_domain()</code></h3>
+<pre><code>{
+    "id": "98765",
+    "name": "example.com",
+    "status": "renewed",
+    "expires": "2028-01-15T00:00:00Z",
+    "period": 1,
+}</code></pre>
+
+      <h3 id="schema-transferinfo"><code>TransferInfo</code> &mdash; <code>transfer_domain()</code>, <code>get_transfer_status()</code></h3>
+<pre><code>{
+    "id": "54321",
+    "name": "example.com",
+    "status": "pending",
+}</code></pre>
+
+      <h3 id="schema-gluerecord"><code>GlueRecord</code> &mdash; <code>get_glue_records()</code></h3>
+<pre><code>{
+    "host": "ns1.example.com",
+    "ips": ["192.0.2.1", "2001:db8::1"],
+}</code></pre>
+
+      <h3 id="schema-dnsrecord"><code>DNSRecord</code> &mdash; <code>get_host_list()</code>, <code>add_host()</code>, <code>update_host()</code>, <code>delete_host()</code></h3>
+<pre><code>{
+    "id": "987654",
+    "type": "MX",
+    "name": "@",
+    "data": "mail.example.com",
+    "ttl": 3600,
+    "priority": 10,    # int for MX/SRV, None otherwise
+}</code></pre>
+
+      <h3 id="schema-dnssecrecord"><code>DNSSECRecord</code> &mdash; <code>get_dnssec()</code></h3>
+<pre><code>{
+    "id": "4567",
+    "key_tag": 2371,
+    "algorithm": 13,
+    "digest_type": 2,
+    "digest": "1F987CC6583E92DF0890718C42...",
+}</code></pre>
+
+      <!-- 7. Disclaimer & License -->
+      <h2 id="disclaimer">Disclaimer &amp; License</h2>
+      <p>
+        <code>registrarkit</code> is an independent, unofficial open-source project and is not
+        affiliated with, endorsed by, or sponsored by any of the supported registrars. All product
+        names, logos, and trademarks are the property of their respective owners.
+      </p>
+      <p>
+        Licensed under the GNU Affero General Public License v3.0 or later (<code>AGPL-3.0-or-later</code>).
+      </p>
+    </article>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div><strong>RegistrarKit</strong> &middot; Unified Domain &amp; DNS Toolkit &middot; &copy; 2026 Threat InSites Inc DBA EmailAbuse.Net</div>
+      <div><a href="quickstart.html">Quick Start</a> &middot; <a href="cli.html">CLI Reference</a> &middot; <a href="index.html">&larr; Back to Home</a></div>
+    </div>
+  </footer>
+
+</body>
+</html>

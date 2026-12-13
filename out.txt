@@ -1,0 +1,893 @@
+src/registrarkit/registrars/api_hostinger.py:48:		kwargs: Dict[str, Any] = {"headers": self._headers()}
+src/registrarkit/registrars/api_hostinger.py:50:			kwargs["params"] = params
+src/registrarkit/registrars/api_hostinger.py:52:			kwargs["json"] = json_body
+src/registrarkit/registrars/api_hostinger.py:54:		resp, err = self._request_http(method, url, **kwargs)
+src/registrarkit/registrars/api_hostinger.py:135:		**kwargs,
+src/registrarkit/registrars/api_hostinger.py:207:	def check_domain(self, domain: str, **kwargs) -> Tuple[Optional[AvailabilityInfo], Optional[str]]:
+src/registrarkit/registrars/api_hostinger.py:238:	def register_domain(self, domain: str, years: int = 1, **kwargs) -> Tuple[Optional[dict], Optional[str]]:
+src/registrarkit/registrars/api_hostinger.py:243:		item_id = kwargs.get("item_id")
+src/registrarkit/registrars/api_hostinger.py:252:			if opt in kwargs and kwargs[opt] is not None:
+src/registrarkit/registrars/api_hostinger.py:253:				payload[opt] = kwargs[opt]
+src/registrarkit/registrars/api_hostinger.py:279:	def transfer_domain(self, domain: str, auth_code: str, **kwargs) -> Tuple[Optional[TransferInfo], Optional[str]]:
+src/registrarkit/registrars/api_hostinger.py:287:			"should_keep_ns": bool(kwargs.get("should_keep_ns", True)),
+src/registrarkit/registrars/api_hostinger.py:289:		if kwargs.get("domain_contacts"):
+src/registrarkit/registrars/api_hostinger.py:290:			payload["domain_contacts"] = kwargs["domain_contacts"]
+src/registrarkit/registrars/api_hostinger.py:331:	def get_host_list(self, domain: str, **kwargs) -> Tuple[Optional[List[DNSRecord]], Optional[str]]:
+src/registrarkit/registrars/api_hostinger.py:360:				if self._matches_rr_filters(rr, kwargs):
+src/registrarkit/registrars/api_hostinger.py:365:	def add_host(self, domain: str, **kwargs) -> Tuple[bool, Optional[str]]:
+src/registrarkit/registrars/api_hostinger.py:370:		rtype = str(kwargs.get("type", "A")).upper().strip()
+src/registrarkit/registrars/api_hostinger.py:371:		name = str(kwargs.get("name", "@")).lower().strip() or "@"
+src/registrarkit/registrars/api_hostinger.py:372:		content = self._format_dns_content(rtype, kwargs.get("data", ""), kwargs.get("priority"))
+src/registrarkit/registrars/api_hostinger.py:379:		if "ttl" in kwargs and kwargs["ttl"] is not None:
+src/registrarkit/registrars/api_hostinger.py:380:			payload["ttl"] = int(kwargs["ttl"])
+src/registrarkit/registrars/api_hostinger.py:387:	def update_host(self, domain: str, **kwargs) -> Tuple[bool, Optional[str]]:
+src/registrarkit/registrars/api_hostinger.py:392:		rtype = str(kwargs.get("type", "A")).upper().strip()
+src/registrarkit/registrars/api_hostinger.py:393:		name = str(kwargs.get("name", "@")).lower().strip() or "@"
+src/registrarkit/registrars/api_hostinger.py:394:		content = self._format_dns_content(rtype, kwargs.get("data", ""), kwargs.get("priority"))
+src/registrarkit/registrars/api_hostinger.py:395:		ttl = int(kwargs.get("ttl", 14400))
+src/registrarkit/registrars/api_hostinger.py:413:	def delete_host(self, domain: str, **kwargs) -> Tuple[bool, Optional[str]]:
+src/registrarkit/registrars/api_hostinger.py:418:		matches, err = self.get_host_list(clean, **kwargs)
+src/registrarkit/registrars/api_hostinger.py:426:		if "data" in kwargs:
+src/registrarkit/registrars/api_hostinger.py:435:				remaining = [rr for rr in all_for_key if not self._matches_rr_filters(rr, kwargs)]
+src/registrarkit/registrars/api_ovhcloud.py:102:		kwargs = {"headers": headers}
+src/registrarkit/registrars/api_ovhcloud.py:105:			kwargs["data"] = body_str
+src/registrarkit/registrars/api_ovhcloud.py:107:		resp, err = self._request_http(method, full_url, **kwargs)
+src/registrarkit/registrars/api_ovhcloud.py:250:	def check_domain(self, domain: str, **kwargs) -> Tuple[Optional[dict], Optional[str]]:
+src/registrarkit/registrars/api_ovhcloud.py:253:	def register_domain(self, domain: str, years: int = 1, **kwargs) -> Tuple[Optional[dict], Optional[str]]:
+src/registrarkit/registrars/api_ovhcloud.py:408:	def get_host_list(self, domain: str, **kwargs) -> Tuple[Optional[List[dict]], Optional[str]]:
+src/registrarkit/registrars/api_ovhcloud.py:410:		filters = dict(kwargs)
+src/registrarkit/registrars/api_ovhcloud.py:438:	def add_host(self, domain: str, **kwargs) -> Tuple[bool, Optional[str]]:
+src/registrarkit/registrars/api_ovhcloud.py:440:		rec_type = kwargs.get("type", "A").upper()
+src/registrarkit/registrars/api_ovhcloud.py:444:		name = self._normalize_host(target, kwargs.get("name", "@"))
+src/registrarkit/registrars/api_ovhcloud.py:448:			"target": self._format_target(rec_type, kwargs.get("data", ""), kwargs.get("priority")),
+src/registrarkit/registrars/api_ovhcloud.py:449:			"ttl": int(kwargs.get("ttl", 3600)),
+src/registrarkit/registrars/api_ovhcloud.py:458:	def update_host(self, domain: str, **kwargs) -> Tuple[bool, Optional[str]]:
+src/registrarkit/registrars/api_ovhcloud.py:460:		rec_type = kwargs.get("type", "A").upper()
+src/registrarkit/registrars/api_ovhcloud.py:464:		name = self._normalize_host(target, kwargs.get("name", "@"))
+src/registrarkit/registrars/api_ovhcloud.py:465:		rec_id = kwargs.get("id")
+src/registrarkit/registrars/api_ovhcloud.py:469:			if "old_data" in kwargs:
+src/registrarkit/registrars/api_ovhcloud.py:470:				filters["data"] = kwargs["old_data"]
+src/registrarkit/registrars/api_ovhcloud.py:480:			"target": self._format_target(rec_type, kwargs.get("data", ""), kwargs.get("priority")),
+src/registrarkit/registrars/api_ovhcloud.py:481:			"ttl": int(kwargs.get("ttl", 3600)),
+src/registrarkit/registrars/api_ovhcloud.py:490:	def delete_host(self, domain: str, **kwargs) -> Tuple[bool, Optional[str]]:
+src/registrarkit/registrars/api_ovhcloud.py:493:		if list(kwargs.keys()) == ["id"]:
+src/registrarkit/registrars/api_ovhcloud.py:494:			_, del_err = self._request("DELETE", f"domain/zone/{target}/record/{kwargs['id']}")
+src/registrarkit/registrars/api_ovhcloud.py:499:		records, err = self.get_host_list(target, **kwargs)
+src/registrarkit/registrars/api_centralnic.py:359:	def check_domain(self, domain: str, **kwargs) -> Tuple[Optional[dict], Optional[str]]:
+src/registrarkit/registrars/api_centralnic.py:399:	def check_domains(self, domains: List[str], **kwargs) -> Tuple[Optional[List[dict]], Optional[str]]:
+src/registrarkit/registrars/api_centralnic.py:475:	def register_domain(self, domain: str, years: int = 1, **kwargs) -> Tuple[Optional[dict], Optional[str]]:
+src/registrarkit/registrars/api_centralnic.py:478:	def renew_domain(self, domain: str, years: int = 1, **kwargs) -> Tuple[Optional[dict], Optional[str]]:
+src/registrarkit/registrars/api_centralnic.py:480:		exp_year = kwargs.get("expiration")
+src/registrarkit/registrars/api_centralnic.py:523:	def transfer_domain(self, domain: str, auth_code: str, **kwargs) -> Tuple[Optional[dict], Optional[str]]:
+src/registrarkit/registrars/api_centralnic.py:530:		if "years" in kwargs:
+src/registrarkit/registrars/api_centralnic.py:531:			params["period"] = str(int(kwargs["years"]))
+src/registrarkit/registrars/api_centralnic.py:652:	def create_zone(self, domain: str, **kwargs) -> Tuple[bool, Optional[str]]:
+src/registrarkit/registrars/api_centralnic.py:724:	def get_host_list(self, domain: str, **kwargs) -> Tuple[Optional[List[dict]], Optional[str]]:
+src/registrarkit/registrars/api_centralnic.py:731:			if not kwargs or self._matches_rr_filters(rr, kwargs):
+src/registrarkit/registrars/api_centralnic.py:735:	def add_host(self, domain: str, **kwargs) -> Tuple[bool, Optional[str]]:
+src/registrarkit/registrars/api_centralnic.py:737:		rec_type = kwargs.get("type", "A").upper()
+src/registrarkit/registrars/api_centralnic.py:742:			name=self._to_relative_host(kwargs.get("name", "@"), target),
+src/registrarkit/registrars/api_centralnic.py:744:			data=kwargs.get("data", ""),
+src/registrarkit/registrars/api_centralnic.py:745:			ttl=int(kwargs.get("ttl", 3600)),
+src/registrarkit/registrars/api_centralnic.py:746:			priority=kwargs.get("priority"),
+src/registrarkit/registrars/api_centralnic.py:757:	def update_host(self, domain: str, **kwargs) -> Tuple[bool, Optional[str]]:
+src/registrarkit/registrars/api_centralnic.py:759:		rec_type = kwargs.get("type", "A").upper()
+src/registrarkit/registrars/api_centralnic.py:763:		name = self._to_relative_host(kwargs.get("name", "@"), target)
+src/registrarkit/registrars/api_centralnic.py:770:		if "old_data" in kwargs:
+src/registrarkit/registrars/api_centralnic.py:771:			filters["data"] = kwargs["old_data"]
+src/registrarkit/registrars/api_centralnic.py:777:			data=kwargs.get("data", ""),
+src/registrarkit/registrars/api_centralnic.py:778:			ttl=int(kwargs.get("ttl", 3600)),
+src/registrarkit/registrars/api_centralnic.py:779:			priority=kwargs.get("priority"),
+src/registrarkit/registrars/api_centralnic.py:794:	def delete_host(self, domain: str, **kwargs) -> Tuple[bool, Optional[str]]:
+src/registrarkit/registrars/api_centralnic.py:800:		to_delete = [raw_line for rr, raw_line in raw_records if not kwargs or self._matches_rr_filters(rr, kwargs)]
+src/registrarkit/registrars/api_opensrs.py:368:	def check_domain(self, domain: str, **kwargs) -> Tuple[Optional[dict], Optional[str]]:
+src/registrarkit/registrars/api_opensrs.py:420:	def register_domain(self, domain: str, years: int = 1, **kwargs) -> Tuple[Optional[dict], Optional[str]]:
+src/registrarkit/registrars/api_opensrs.py:422:		cset = self._build_contact_set(kwargs.get("contacts"))
+src/registrarkit/registrars/api_opensrs.py:430:			"handle": str(kwargs.get("handle", "process")),
+src/registrarkit/registrars/api_opensrs.py:431:			"reg_username": str(kwargs.get("reg_username") or self._username),
+src/registrarkit/registrars/api_opensrs.py:432:			"reg_password": str(kwargs.get("reg_password") or self._api_key[:20]),
+src/registrarkit/registrars/api_opensrs.py:434:			"auto_renew": "1" if kwargs.get("auto_renew", False) else "0",
+src/registrarkit/registrars/api_opensrs.py:435:			"f_whois_privacy": "1" if kwargs.get("privacy", False) else "0",
+src/registrarkit/registrars/api_opensrs.py:437:		nameservers = kwargs.get("nameservers")
+src/registrarkit/registrars/api_opensrs.py:457:	def renew_domain(self, domain: str, years: int = 1, **kwargs) -> Tuple[Optional[dict], Optional[str]]:
+src/registrarkit/registrars/api_opensrs.py:459:		exp_year = kwargs.get("current_expiry_year")
+src/registrarkit/registrars/api_opensrs.py:473:			"handle": str(kwargs.get("handle", "process")),
+src/registrarkit/registrars/api_opensrs.py:474:			"auto_renew": "1" if kwargs.get("auto_renew", False) else "0",
+src/registrarkit/registrars/api_opensrs.py:500:	def transfer_domain(self, domain: str, auth_code: str, **kwargs) -> Tuple[Optional[dict], Optional[str]]:
+src/registrarkit/registrars/api_opensrs.py:502:		cset = self._build_contact_set(kwargs.get("contacts"))
+src/registrarkit/registrars/api_opensrs.py:510:			"period": str(int(kwargs.get("years", 1))),
+src/registrarkit/registrars/api_opensrs.py:511:			"handle": str(kwargs.get("handle", "process")),
+src/registrarkit/registrars/api_opensrs.py:512:			"reg_username": str(kwargs.get("reg_username") or self._username),
+src/registrarkit/registrars/api_opensrs.py:513:			"reg_password": str(kwargs.get("reg_password") or self._api_key[:20]),
+src/registrarkit/registrars/api_opensrs.py:515:			"auto_renew": "1" if kwargs.get("auto_renew", False) else "0",
+src/registrarkit/registrars/api_opensrs.py:634:	def create_zone(self, domain: str, **kwargs) -> Tuple[bool, Optional[str]]:
+src/registrarkit/registrars/api_opensrs.py:726:	def get_host_list(self, domain: str, **kwargs) -> Tuple[Optional[List[dict]], Optional[str]]:
+src/registrarkit/registrars/api_opensrs.py:739:				if not kwargs or self._matches_rr_filters(rr, kwargs):
+src/registrarkit/registrars/api_opensrs.py:744:	def add_host(self, domain: str, **kwargs) -> Tuple[bool, Optional[str]]:
+src/registrarkit/registrars/api_opensrs.py:745:		rec_type = kwargs.get("type", "A").upper()
+src/registrarkit/registrars/api_opensrs.py:755:			name=kwargs.get("name", "@"),
+src/registrarkit/registrars/api_opensrs.py:756:			data=kwargs.get("data", ""),
+src/registrarkit/registrars/api_opensrs.py:757:			ttl=int(kwargs.get("ttl", 3600)),
+src/registrarkit/registrars/api_opensrs.py:758:			priority=kwargs.get("priority"),
+src/registrarkit/registrars/api_opensrs.py:768:	def update_host(self, domain: str, **kwargs) -> Tuple[bool, Optional[str]]:
+src/registrarkit/registrars/api_opensrs.py:769:		rec_type = kwargs.get("type", "A").upper()
+src/registrarkit/registrars/api_opensrs.py:777:		name = kwargs.get("name", "@").lower().strip() or "@"
+src/registrarkit/registrars/api_opensrs.py:779:		if "old_data" in kwargs:
+src/registrarkit/registrars/api_opensrs.py:780:			filters["data"] = kwargs["old_data"]
+src/registrarkit/registrars/api_opensrs.py:791:			data=kwargs.get("data", ""),
+src/registrarkit/registrars/api_opensrs.py:792:			ttl=int(kwargs.get("ttl", 3600)),
+src/registrarkit/registrars/api_opensrs.py:793:			priority=kwargs.get("priority"),
+src/registrarkit/registrars/api_opensrs.py:803:	def delete_host(self, domain: str, **kwargs) -> Tuple[bool, Optional[str]]:
+src/registrarkit/registrars/api_opensrs.py:814:				if isinstance(rec, dict) and self._matches_rr_filters(self._record2rr(rec_type, rec), kwargs):
+src/registrarkit/registrars/api_dnsimple.py:58:		kwargs = {"headers": self._headers}
+src/registrarkit/registrars/api_dnsimple.py:60:			kwargs["params"] = params
+src/registrarkit/registrars/api_dnsimple.py:62:			kwargs["json"] = json_body
+src/registrarkit/registrars/api_dnsimple.py:64:		resp, err = self._request_http(method, url, **kwargs)
+src/registrarkit/registrars/api_dnsimple.py:238:	def check_domain(self, domain: str, **kwargs) -> Tuple[Optional[dict], Optional[str]]:
+src/registrarkit/registrars/api_dnsimple.py:279:	def register_domain(self, domain: str, years: int = 1, **kwargs) -> Tuple[Optional[dict], Optional[str]]:
+src/registrarkit/registrars/api_dnsimple.py:282:	def renew_domain(self, domain: str, years: int = 1, **kwargs) -> Tuple[Optional[dict], Optional[str]]:
+src/registrarkit/registrars/api_dnsimple.py:285:		if "premium_price" in kwargs:
+src/registrarkit/registrars/api_dnsimple.py:286:			payload["premium_price"] = str(kwargs["premium_price"])
+src/registrarkit/registrars/api_dnsimple.py:302:	def transfer_domain(self, domain: str, auth_code: str, **kwargs) -> Tuple[Optional[dict], Optional[str]]:
+src/registrarkit/registrars/api_dnsimple.py:304:		registrant_id = kwargs.get("registrant_id")
+src/registrarkit/registrars/api_dnsimple.py:311:			"auto_renew": bool(kwargs.get("auto_renew", False)),
+src/registrarkit/registrars/api_dnsimple.py:312:			"whois_privacy": bool(kwargs.get("privacy", False)),
+src/registrarkit/registrars/api_dnsimple.py:314:		if "premium_price" in kwargs:
+src/registrarkit/registrars/api_dnsimple.py:315:			payload["premium_price"] = str(kwargs["premium_price"])
+src/registrarkit/registrars/api_dnsimple.py:385:	def create_zone(self, domain: str, **kwargs) -> Tuple[bool, Optional[str]]:
+src/registrarkit/registrars/api_dnsimple.py:439:	def get_host_list(self, domain: str, **kwargs) -> Tuple[Optional[List[dict]], Optional[str]]:
+src/registrarkit/registrars/api_dnsimple.py:458:				if not kwargs or self._matches_filters(rr, kwargs):
+src/registrarkit/registrars/api_dnsimple.py:469:	def add_host(self, domain: str, **kwargs) -> Tuple[bool, Optional[str]]:
+src/registrarkit/registrars/api_dnsimple.py:471:		rec_type = kwargs.get("type", "A").upper()
+src/registrarkit/registrars/api_dnsimple.py:475:		name = kwargs.get("name", "@").lower().strip()
+src/registrarkit/registrars/api_dnsimple.py:482:			"content": kwargs.get("data", ""),
+src/registrarkit/registrars/api_dnsimple.py:483:			"ttl": int(kwargs.get("ttl", 3600)),
+src/registrarkit/registrars/api_dnsimple.py:486:			payload["priority"] = int(kwargs.get("priority", 10))
+src/registrarkit/registrars/api_dnsimple.py:493:	def update_host(self, domain: str, **kwargs) -> Tuple[bool, Optional[str]]:
+src/registrarkit/registrars/api_dnsimple.py:495:		rec_id = kwargs.get("id")
+src/registrarkit/registrars/api_dnsimple.py:496:		rec_type = kwargs.get("type", "A").upper()
+src/registrarkit/registrars/api_dnsimple.py:497:		name = kwargs.get("name", "@").lower().strip() or "@"
+src/registrarkit/registrars/api_dnsimple.py:501:			if "old_data" in kwargs:
+src/registrarkit/registrars/api_dnsimple.py:502:				filters["data"] = kwargs["old_data"]
+src/registrarkit/registrars/api_dnsimple.py:511:		if "name" in kwargs:
+src/registrarkit/registrars/api_dnsimple.py:513:		if "data" in kwargs:
+src/registrarkit/registrars/api_dnsimple.py:514:			payload["content"] = kwargs["data"]
+src/registrarkit/registrars/api_dnsimple.py:515:		if "ttl" in kwargs:
+src/registrarkit/registrars/api_dnsimple.py:516:			payload["ttl"] = int(kwargs["ttl"])
+src/registrarkit/registrars/api_dnsimple.py:517:		if "priority" in kwargs and kwargs["priority"] is not None:
+src/registrarkit/registrars/api_dnsimple.py:518:			payload["priority"] = int(kwargs["priority"])
+src/registrarkit/registrars/api_dnsimple.py:525:	def delete_host(self, domain: str, **kwargs) -> Tuple[bool, Optional[str]]:
+src/registrarkit/registrars/api_dnsimple.py:529:		if list(kwargs.keys()) == ["id"]:
+src/registrarkit/registrars/api_dnsimple.py:530:			_, del_err = self._request("DELETE", f"{self._account_id}/zones/{target}/records/{kwargs['id']}")
+src/registrarkit/registrars/api_dnsimple.py:533:		records, err = self.get_host_list(target, **kwargs)
+src/registrarkit/registrars/api_resellerclub.py:227:		**kwargs,
+src/registrarkit/registrars/api_resellerclub.py:229:		userid = username or kwargs.get("auth_userid")
+src/registrarkit/registrars/api_resellerclub.py:435:	def check_domain(self, domain: str, **kwargs) -> Tuple[Optional[AvailabilityInfo], Optional[str]]:
+src/registrarkit/registrars/api_resellerclub.py:501:	def register_domain(self, domain: str, years: int = 1, **kwargs) -> Tuple[Optional[dict], Optional[str]]:
+src/registrarkit/registrars/api_resellerclub.py:506:		customer_id = kwargs.get("customer_id")
+src/registrarkit/registrars/api_resellerclub.py:507:		reg_contact_id = kwargs.get("reg_contact_id")
+src/registrarkit/registrars/api_resellerclub.py:508:		admin_contact_id = kwargs.get("admin_contact_id", reg_contact_id)
+src/registrarkit/registrars/api_resellerclub.py:509:		tech_contact_id = kwargs.get("tech_contact_id", reg_contact_id)
+src/registrarkit/registrars/api_resellerclub.py:510:		billing_contact_id = kwargs.get("billing_contact_id", reg_contact_id)
+src/registrarkit/registrars/api_resellerclub.py:511:		nameservers = kwargs.get("nameservers") or kwargs.get("ns")
+src/registrarkit/registrars/api_resellerclub.py:524:			("invoice-option", str(kwargs.get("invoice_option", "NoInvoice"))),
+src/registrarkit/registrars/api_resellerclub.py:525:			("protect-privacy", "true" if kwargs.get("privacy", False) else "false"),
+src/registrarkit/registrars/api_resellerclub.py:540:	def renew_domain(self, domain: str, years: int = 1, **kwargs) -> Tuple[Optional[RenewalInfo], Optional[str]]:
+src/registrarkit/registrars/api_resellerclub.py:560:				"invoice-option": str(kwargs.get("invoice_option", "NoInvoice")),
+src/registrarkit/registrars/api_resellerclub.py:586:	def transfer_domain(self, domain: str, auth_code: str, **kwargs) -> Tuple[Optional[TransferInfo], Optional[str]]:
+src/registrarkit/registrars/api_resellerclub.py:591:		customer_id = kwargs.get("customer_id")
+src/registrarkit/registrars/api_resellerclub.py:592:		reg_contact_id = kwargs.get("reg_contact_id")
+src/registrarkit/registrars/api_resellerclub.py:593:		admin_contact_id = kwargs.get("admin_contact_id", reg_contact_id)
+src/registrarkit/registrars/api_resellerclub.py:594:		tech_contact_id = kwargs.get("tech_contact_id", reg_contact_id)
+src/registrarkit/registrars/api_resellerclub.py:595:		billing_contact_id = kwargs.get("billing_contact_id", reg_contact_id)
+src/registrarkit/registrars/api_resellerclub.py:608:			"invoice-option": str(kwargs.get("invoice_option", "NoInvoice")),
+src/registrarkit/registrars/api_resellerclub.py:727:	def create_zone(self, domain: str, **kwargs) -> Tuple[bool, Optional[str]]:
+src/registrarkit/registrars/api_resellerclub.py:740:	def get_host_list(self, domain: str, **kwargs) -> Tuple[Optional[List[DNSRecord]], Optional[str]]:
+src/registrarkit/registrars/api_resellerclub.py:745:		req_type = str(kwargs.get("type", "")).upper().strip()
+src/registrarkit/registrars/api_resellerclub.py:761:				if "name" in kwargs:
+src/registrarkit/registrars/api_resellerclub.py:762:					host_filter = str(kwargs["name"]).lower().strip()
+src/registrarkit/registrars/api_resellerclub.py:797:					if self._matches_rr_filters(rr, kwargs):
+src/registrarkit/registrars/api_resellerclub.py:806:	def add_host(self, domain: str, **kwargs) -> Tuple[bool, Optional[str]]:
+src/registrarkit/registrars/api_resellerclub.py:811:		rtype = str(kwargs.get("type", "")).upper().strip()
+src/registrarkit/registrars/api_resellerclub.py:816:		host = str(kwargs.get("name", "@")).lower().strip()
+src/registrarkit/registrars/api_resellerclub.py:819:		value = str(kwargs.get("data", ""))
+src/registrarkit/registrars/api_resellerclub.py:820:		ttl = int(kwargs.get("ttl", 3600))
+src/registrarkit/registrars/api_resellerclub.py:829:			payload["priority"] = int(kwargs.get("priority", 10))
+src/registrarkit/registrars/api_resellerclub.py:836:			payload["priority"] = int(kwargs.get("priority", 10))
+src/registrarkit/registrars/api_resellerclub.py:843:	def update_host(self, domain: str, **kwargs) -> Tuple[bool, Optional[str]]:
+src/registrarkit/registrars/api_resellerclub.py:848:		rtype = str(kwargs.get("type", "")).upper().strip()
+src/registrarkit/registrars/api_resellerclub.py:853:		host = str(kwargs.get("name", "@")).lower().strip()
+src/registrarkit/registrars/api_resellerclub.py:854:		current_value = kwargs.get("current_data")
+src/registrarkit/registrars/api_resellerclub.py:867:			"new-value": str(kwargs.get("data", "")),
+src/registrarkit/registrars/api_resellerclub.py:868:			"ttl": int(kwargs.get("ttl", 3600)),
+src/registrarkit/registrars/api_resellerclub.py:870:		if rtype == "MX" and kwargs.get("priority") is not None:
+src/registrarkit/registrars/api_resellerclub.py:871:			payload["priority"] = int(kwargs["priority"])
+src/registrarkit/registrars/api_resellerclub.py:878:	def delete_host(self, domain: str, **kwargs) -> Tuple[bool, Optional[str]]:
+src/registrarkit/registrars/api_resellerclub.py:883:		matches, err = self.get_host_list(clean, **kwargs)
+src/registrarkit/registrars/api_gandi.py:81:		kwargs = {"headers": headers}
+src/registrarkit/registrars/api_gandi.py:83:			kwargs["params"] = query
+src/registrarkit/registrars/api_gandi.py:85:			kwargs["json"] = json_body
+src/registrarkit/registrars/api_gandi.py:87:		resp, err = self._request_http(method, url, **kwargs)
+src/registrarkit/registrars/api_gandi.py:303:	def check_domain(self, domain: str, **kwargs) -> Tuple[Optional[dict], Optional[str]]:
+src/registrarkit/registrars/api_gandi.py:371:	def register_domain(self, domain: str, years: int = 1, **kwargs) -> Tuple[Optional[dict], Optional[str]]:
+src/registrarkit/registrars/api_gandi.py:373:		contacts = kwargs.get("contacts")
+src/registrarkit/registrars/api_gandi.py:386:		nameservers = kwargs.get("nameservers")
+src/registrarkit/registrars/api_gandi.py:390:		if "auto_renew" in kwargs:
+src/registrarkit/registrars/api_gandi.py:391:			payload["autorenew"] = bool(kwargs["auto_renew"])
+src/registrarkit/registrars/api_gandi.py:403:	def renew_domain(self, domain: str, years: int = 1, **kwargs) -> Tuple[Optional[dict], Optional[str]]:
+src/registrarkit/registrars/api_gandi.py:434:	def transfer_domain(self, domain: str, auth_code: str, **kwargs) -> Tuple[Optional[dict], Optional[str]]:
+src/registrarkit/registrars/api_gandi.py:440:		contacts = kwargs.get("contacts")
+src/registrarkit/registrars/api_gandi.py:575:	def create_zone(self, domain: str, **kwargs) -> Tuple[bool, Optional[str]]:
+src/registrarkit/registrars/api_gandi.py:578:		if kwargs.get("zone_uuid"):
+src/registrarkit/registrars/api_gandi.py:579:			payload["zone_uuid"] = str(kwargs["zone_uuid"])
+src/registrarkit/registrars/api_gandi.py:632:	def get_host_list(self, domain: str, **kwargs) -> Tuple[Optional[List[dict]], Optional[str]]:
+src/registrarkit/registrars/api_gandi.py:641:		if kwargs:
+src/registrarkit/registrars/api_gandi.py:642:			records = [rr for rr in records if self._matches_rr_filters(rr, kwargs)]
+src/registrarkit/registrars/api_gandi.py:645:	def add_host(self, domain: str, **kwargs) -> Tuple[bool, Optional[str]]:
+src/registrarkit/registrars/api_gandi.py:647:		name = kwargs.get("name", "@").lower().strip() or "@"
+src/registrarkit/registrars/api_gandi.py:648:		rec_type = kwargs.get("type", "A").upper()
+src/registrarkit/registrars/api_gandi.py:649:		ttl = int(kwargs.get("ttl", 10800))
+src/registrarkit/registrars/api_gandi.py:650:		new_val = self._format_rr_value(rec_type, kwargs.get("data", ""), kwargs.get("priority"))
+src/registrarkit/registrars/api_gandi.py:668:	def update_host(self, domain: str, **kwargs) -> Tuple[bool, Optional[str]]:
+src/registrarkit/registrars/api_gandi.py:670:		name = kwargs.get("name", "@").lower().strip() or "@"
+src/registrarkit/registrars/api_gandi.py:671:		rec_type = kwargs.get("type", "A").upper()
+src/registrarkit/registrars/api_gandi.py:672:		ttl = int(kwargs.get("ttl", 10800))
+src/registrarkit/registrars/api_gandi.py:673:		new_val = self._format_rr_value(rec_type, kwargs.get("data", ""), kwargs.get("priority"))
+src/registrarkit/registrars/api_gandi.py:675:		if "old_data" in kwargs:
+src/registrarkit/registrars/api_gandi.py:678:			old_val = self._format_rr_value(rec_type, kwargs["old_data"], kwargs.get("old_priority", kwargs.get("priority")))
+src/registrarkit/registrars/api_gandi.py:679:			values = [v for v in values if v != old_val and v != kwargs["old_data"]]
+src/registrarkit/registrars/api_gandi.py:694:	def delete_host(self, domain: str, **kwargs) -> Tuple[bool, Optional[str]]:
+src/registrarkit/registrars/api_gandi.py:705:			if self._matches_rr_filters(rr, kwargs):
+src/registrarkit/registrars/api_eurodns.py:50:		kwargs: Dict[str, Any] = {"headers": self._headers()}
+src/registrarkit/registrars/api_eurodns.py:52:			kwargs["params"] = params
+src/registrarkit/registrars/api_eurodns.py:54:			kwargs["json"] = json_body
+src/registrarkit/registrars/api_eurodns.py:56:		resp, err = self._request_http(method, url, **kwargs)
+src/registrarkit/registrars/api_eurodns.py:126:		**kwargs,
+src/registrarkit/registrars/api_eurodns.py:128:		app_id = application or kwargs.get("app_id")
+src/registrarkit/registrars/api_eurodns.py:208:	def check_domain(self, domain: str, **kwargs) -> Tuple[Optional[AvailabilityInfo], Optional[str]]:
+src/registrarkit/registrars/api_eurodns.py:240:	def register_domain(self, domain: str, years: int = 1, **kwargs) -> Tuple[Optional[dict], Optional[str]]:
+src/registrarkit/registrars/api_eurodns.py:268:	def get_host_list(self, domain: str, **kwargs) -> Tuple[Optional[List[DNSRecord]], Optional[str]]:
+src/registrarkit/registrars/api_eurodns.py:294:			if self._matches_rr_filters(rr, kwargs):
+src/registrarkit/registrars/api_eurodns.py:299:	def add_host(self, domain: str, **kwargs) -> Tuple[bool, Optional[str]]:
+src/registrarkit/registrars/api_eurodns.py:304:		rtype = str(kwargs.get("type", "A")).upper().strip()
+src/registrarkit/registrars/api_eurodns.py:305:		host = str(kwargs.get("name", "@")).lower().strip() or "@"
+src/registrarkit/registrars/api_eurodns.py:310:			"data": str(kwargs.get("data", "")),
+src/registrarkit/registrars/api_eurodns.py:311:			"ttl": int(kwargs.get("ttl", 3600)),
+src/registrarkit/registrars/api_eurodns.py:313:		if rtype in ("MX", "SRV") and kwargs.get("priority") is not None:
+src/registrarkit/registrars/api_eurodns.py:314:			payload["priority"] = int(kwargs["priority"])
+src/registrarkit/registrars/api_eurodns.py:321:	def delete_host(self, domain: str, **kwargs) -> Tuple[bool, Optional[str]]:
+src/registrarkit/registrars/api_eurodns.py:326:		if "id" in kwargs and kwargs["id"]:
+src/registrarkit/registrars/api_eurodns.py:327:			_, err = self._call("DELETE", f"/dns-zones/{clean}/dns-records/{kwargs['id']}")
+src/registrarkit/registrars/api_eurodns.py:332:		matches, err = self.get_host_list(clean, **kwargs)
+src/registrarkit/registrars/api_name_com.py:78:		kwargs = {
+src/registrarkit/registrars/api_name_com.py:83:			kwargs["params"] = params
+src/registrarkit/registrars/api_name_com.py:85:			kwargs["json"] = json_body
+src/registrarkit/registrars/api_name_com.py:87:		resp, err = self._request_http(method, url, **kwargs)
+src/registrarkit/registrars/api_name_com.py:261:	def check_domain(self, domain: str, **kwargs) -> Tuple[Optional[dict], Optional[str]]:
+src/registrarkit/registrars/api_name_com.py:277:	def check_domains(self, domains: List[str], **kwargs) -> Tuple[Optional[List[dict]], Optional[str]]:
+src/registrarkit/registrars/api_name_com.py:324:	def register_domain(self, domain: str, years: int = 1, **kwargs) -> Tuple[Optional[dict], Optional[str]]:
+src/registrarkit/registrars/api_name_com.py:327:	def renew_domain(self, domain: str, years: int = 1, **kwargs) -> Tuple[Optional[dict], Optional[str]]:
+src/registrarkit/registrars/api_name_com.py:330:		if "purchase_price" in kwargs:
+src/registrarkit/registrars/api_name_com.py:331:			payload["purchasePrice"] = float(kwargs["purchase_price"])
+src/registrarkit/registrars/api_name_com.py:356:	def transfer_domain(self, domain: str, auth_code: str, **kwargs) -> Tuple[Optional[dict], Optional[str]]:
+src/registrarkit/registrars/api_name_com.py:362:		if "purchase_price" in kwargs:
+src/registrarkit/registrars/api_name_com.py:363:			payload["purchasePrice"] = float(kwargs["purchase_price"])
+src/registrarkit/registrars/api_name_com.py:364:		if "privacy" in kwargs:
+src/registrarkit/registrars/api_name_com.py:365:			payload["privacyEnabled"] = bool(kwargs["privacy"])
+src/registrarkit/registrars/api_name_com.py:485:	def get_host_list(self, domain: str, **kwargs) -> Tuple[Optional[List[dict]], Optional[str]]:
+src/registrarkit/registrars/api_name_com.py:502:				if not kwargs or self._matches_filters(rr, kwargs):
+src/registrarkit/registrars/api_name_com.py:512:	def add_host(self, domain: str, **kwargs) -> Tuple[bool, Optional[str]]:
+src/registrarkit/registrars/api_name_com.py:514:		rec_type = kwargs.get("type", "A").upper()
+src/registrarkit/registrars/api_name_com.py:518:		host = kwargs.get("name", "@").lower().strip()
+src/registrarkit/registrars/api_name_com.py:525:			"answer": kwargs.get("data", ""),
+src/registrarkit/registrars/api_name_com.py:526:			"ttl": int(kwargs.get("ttl", 300)),
+src/registrarkit/registrars/api_name_com.py:529:			payload["priority"] = int(kwargs.get("priority", 10))
+src/registrarkit/registrars/api_name_com.py:536:	def update_host(self, domain: str, **kwargs) -> Tuple[bool, Optional[str]]:
+src/registrarkit/registrars/api_name_com.py:538:		rec_type = kwargs.get("type", "A").upper()
+src/registrarkit/registrars/api_name_com.py:542:		name = kwargs.get("name", "@").lower().strip() or "@"
+src/registrarkit/registrars/api_name_com.py:543:		rec_id = kwargs.get("id")
+src/registrarkit/registrars/api_name_com.py:547:			if "old_data" in kwargs:
+src/registrarkit/registrars/api_name_com.py:548:				filters["data"] = kwargs["old_data"]
+src/registrarkit/registrars/api_name_com.py:559:			"answer": kwargs.get("data", ""),
+src/registrarkit/registrars/api_name_com.py:560:			"ttl": int(kwargs.get("ttl", 300)),
+src/registrarkit/registrars/api_name_com.py:563:			payload["priority"] = int(kwargs.get("priority", 10))
+src/registrarkit/registrars/api_name_com.py:570:	def delete_host(self, domain: str, **kwargs) -> Tuple[bool, Optional[str]]:
+src/registrarkit/registrars/api_name_com.py:574:		if list(kwargs.keys()) == ["id"]:
+src/registrarkit/registrars/api_name_com.py:575:			_, del_err = self._request("DELETE", f"domains/{target}/records/{kwargs['id']}")
+src/registrarkit/registrars/api_name_com.py:578:		records, err = self.get_host_list(target, **kwargs)
+src/registrarkit/registrars/api_internet_bs.py:293:	def check_domain(self, domain: str, **kwargs) -> Tuple[Optional[dict], Optional[str]]:
+src/registrarkit/registrars/api_internet_bs.py:367:	def register_domain(self, domain: str, years: int = 1, **kwargs) -> Tuple[Optional[dict], Optional[str]]:
+src/registrarkit/registrars/api_internet_bs.py:369:		contacts = kwargs.get("contacts")
+src/registrarkit/registrars/api_internet_bs.py:387:		nameservers = kwargs.get("nameservers")
+src/registrarkit/registrars/api_internet_bs.py:390:		if "auto_renew" in kwargs:
+src/registrarkit/registrars/api_internet_bs.py:391:			params["AutoRenew"] = "YES" if kwargs["auto_renew"] else "NO"
+src/registrarkit/registrars/api_internet_bs.py:392:		if "privacy" in kwargs:
+src/registrarkit/registrars/api_internet_bs.py:393:			params["PrivateWhois"] = "FULL" if kwargs["privacy"] else "DISABLED"
+src/registrarkit/registrars/api_internet_bs.py:405:	def renew_domain(self, domain: str, years: int = 1, **kwargs) -> Tuple[Optional[dict], Optional[str]]:
+src/registrarkit/registrars/api_internet_bs.py:432:	def transfer_domain(self, domain: str, auth_code: str, **kwargs) -> Tuple[Optional[dict], Optional[str]]:
+src/registrarkit/registrars/api_internet_bs.py:538:	def get_host_list(self, domain: str, **kwargs) -> Tuple[Optional[List[dict]], Optional[str]]:
+src/registrarkit/registrars/api_internet_bs.py:544:		filters = dict(kwargs)
+src/registrarkit/registrars/api_internet_bs.py:558:	def add_host(self, domain: str, **kwargs) -> Tuple[bool, Optional[str]]:
+src/registrarkit/registrars/api_internet_bs.py:560:		rec_type = kwargs.get("type", "A").upper()
+src/registrarkit/registrars/api_internet_bs.py:564:		fqdn = self._to_fqdn(kwargs.get("name", "@"), target)
+src/registrarkit/registrars/api_internet_bs.py:568:			"Value": kwargs.get("data", ""),
+src/registrarkit/registrars/api_internet_bs.py:569:			"Ttl": str(kwargs.get("ttl", 3600)),
+src/registrarkit/registrars/api_internet_bs.py:572:			params["Priority"] = str(kwargs.get("priority", 10))
+src/registrarkit/registrars/api_internet_bs.py:579:	def update_host(self, domain: str, **kwargs) -> Tuple[bool, Optional[str]]:
+src/registrarkit/registrars/api_internet_bs.py:581:		rec_type = kwargs.get("type", "A").upper()
+src/registrarkit/registrars/api_internet_bs.py:585:		fqdn = self._to_fqdn(kwargs.get("name", "@"), target)
+src/registrarkit/registrars/api_internet_bs.py:589:			"NewValue": kwargs.get("data", ""),
+src/registrarkit/registrars/api_internet_bs.py:590:			"NewTtl": str(kwargs.get("ttl", 3600)),
+src/registrarkit/registrars/api_internet_bs.py:592:		if "old_data" in kwargs:
+src/registrarkit/registrars/api_internet_bs.py:593:			params["CurrentValue"] = kwargs["old_data"]
+src/registrarkit/registrars/api_internet_bs.py:595:			params["NewPriority"] = str(kwargs.get("priority", 10))
+src/registrarkit/registrars/api_internet_bs.py:602:	def delete_host(self, domain: str, **kwargs) -> Tuple[bool, Optional[str]]:
+src/registrarkit/registrars/api_internet_bs.py:604:		records, err = self.get_host_list(target, **kwargs)
+src/registrarkit/registrars/api_spaceship.py:83:		kwargs = {"headers": self._headers}
+src/registrarkit/registrars/api_spaceship.py:85:			kwargs["params"] = params
+src/registrarkit/registrars/api_spaceship.py:87:			kwargs["json"] = json_body
+src/registrarkit/registrars/api_spaceship.py:89:		resp, err = self._request_http(method, url, **kwargs)
+src/registrarkit/registrars/api_spaceship.py:347:	def check_domain(self, domain: str, **kwargs) -> Tuple[Optional[dict], Optional[str]]:
+src/registrarkit/registrars/api_spaceship.py:355:	def check_domains(self, domains: List[str], **kwargs) -> Tuple[Optional[List[dict]], Optional[str]]:
+src/registrarkit/registrars/api_spaceship.py:380:	def register_domain(self, domain: str, years: int = 1, **kwargs) -> Tuple[Optional[dict], Optional[str]]:
+src/registrarkit/registrars/api_spaceship.py:383:	def renew_domain(self, domain: str, years: int = 1, **kwargs) -> Tuple[Optional[dict], Optional[str]]:
+src/registrarkit/registrars/api_spaceship.py:385:		exp_date = kwargs.get("current_expiration_date")
+src/registrarkit/registrars/api_spaceship.py:429:	def transfer_domain(self, domain: str, auth_code: str, **kwargs) -> Tuple[Optional[dict], Optional[str]]:
+src/registrarkit/registrars/api_spaceship.py:433:			"autoRenew": bool(kwargs.get("auto_renew", False)),
+src/registrarkit/registrars/api_spaceship.py:435:				"level": "high" if kwargs.get("privacy", True) else "public",
+src/registrarkit/registrars/api_spaceship.py:439:		if "contacts" in kwargs and kwargs["contacts"] is not None:
+src/registrarkit/registrars/api_spaceship.py:440:			resolved_contacts, cerr = self._resolve_contacts(kwargs["contacts"])
+src/registrarkit/registrars/api_spaceship.py:620:	def get_host_list(self, domain: str, **kwargs) -> Tuple[Optional[List[dict]], Optional[str]]:
+src/registrarkit/registrars/api_spaceship.py:637:				if not kwargs or self._matches_filters(rr, kwargs):
+src/registrarkit/registrars/api_spaceship.py:647:	def add_host(self, domain: str, **kwargs) -> Tuple[bool, Optional[str]]:
+src/registrarkit/registrars/api_spaceship.py:649:		rec_type = kwargs.get("type", "A").upper()
+src/registrarkit/registrars/api_spaceship.py:655:			"name": kwargs.get("name", "@").lower().strip() or "@",
+src/registrarkit/registrars/api_spaceship.py:656:			"data": kwargs.get("data", ""),
+src/registrarkit/registrars/api_spaceship.py:657:			"ttl": int(kwargs.get("ttl", 3600)),
+src/registrarkit/registrars/api_spaceship.py:658:			"priority": kwargs.get("priority"),
+src/registrarkit/registrars/api_spaceship.py:673:	def update_host(self, domain: str, **kwargs) -> Tuple[bool, Optional[str]]:
+src/registrarkit/registrars/api_spaceship.py:675:		rec_type = kwargs.get("type", "A").upper()
+src/registrarkit/registrars/api_spaceship.py:679:		name = kwargs.get("name", "@").lower().strip() or "@"
+src/registrarkit/registrars/api_spaceship.py:683:			"data": kwargs.get("data", ""),
+src/registrarkit/registrars/api_spaceship.py:684:			"ttl": int(kwargs.get("ttl", 3600)),
+src/registrarkit/registrars/api_spaceship.py:685:			"priority": kwargs.get("priority"),
+src/registrarkit/registrars/api_spaceship.py:691:		if "old_data" in kwargs:
+src/registrarkit/registrars/api_spaceship.py:692:			ok, del_err = self.delete_host(target, name=name, type=rec_type, data=kwargs["old_data"])
+src/registrarkit/registrars/api_spaceship.py:708:	def delete_host(self, domain: str, **kwargs) -> Tuple[bool, Optional[str]]:
+src/registrarkit/registrars/api_spaceship.py:710:		records, err = self.get_host_list(target, **kwargs)
+src/registrarkit/registrars/api_openprovider.py:126:		kwargs = {"headers": self._headers}
+src/registrarkit/registrars/api_openprovider.py:128:			kwargs["params"] = params
+src/registrarkit/registrars/api_openprovider.py:130:			kwargs["json"] = json_body
+src/registrarkit/registrars/api_openprovider.py:132:		resp, err = self._request_http(method, url, **kwargs)
+src/registrarkit/registrars/api_openprovider.py:408:	def check_domain(self, domain: str, **kwargs) -> Tuple[Optional[dict], Optional[str]]:
+src/registrarkit/registrars/api_openprovider.py:427:	def check_domains(self, domains: List[str], **kwargs) -> Tuple[Optional[List[dict]], Optional[str]]:
+src/registrarkit/registrars/api_openprovider.py:488:	def register_domain(self, domain: str, years: int = 1, **kwargs) -> Tuple[Optional[dict], Optional[str]]:
+src/registrarkit/registrars/api_openprovider.py:493:		handles = self._extract_contact_handles(kwargs.get("contacts"))
+src/registrarkit/registrars/api_openprovider.py:506:		nameservers = kwargs.get("nameservers")
+src/registrarkit/registrars/api_openprovider.py:509:		if "auto_renew" in kwargs:
+src/registrarkit/registrars/api_openprovider.py:510:			payload["autorenew"] = "on" if kwargs["auto_renew"] else "off"
+src/registrarkit/registrars/api_openprovider.py:511:		if "privacy" in kwargs:
+src/registrarkit/registrars/api_openprovider.py:512:			payload["is_private_whois_enabled"] = bool(kwargs["privacy"])
+src/registrarkit/registrars/api_openprovider.py:524:	def renew_domain(self, domain: str, years: int = 1, **kwargs) -> Tuple[Optional[dict], Optional[str]]:
+src/registrarkit/registrars/api_openprovider.py:558:	def transfer_domain(self, domain: str, auth_code: str, **kwargs) -> Tuple[Optional[dict], Optional[str]]:
+src/registrarkit/registrars/api_openprovider.py:567:			"period": int(kwargs.get("years", 1)),
+src/registrarkit/registrars/api_openprovider.py:569:		payload.update(self._extract_contact_handles(kwargs.get("contacts")))
+src/registrarkit/registrars/api_openprovider.py:570:		if "auto_renew" in kwargs:
+src/registrarkit/registrars/api_openprovider.py:571:			payload["autorenew"] = "on" if kwargs["auto_renew"] else "off"
+src/registrarkit/registrars/api_openprovider.py:705:	def create_zone(self, domain: str, **kwargs) -> Tuple[bool, Optional[str]]:
+src/registrarkit/registrars/api_openprovider.py:713:			"type": str(kwargs.get("type") or "master").lower(),
+src/registrarkit/registrars/api_openprovider.py:752:	def get_host_list(self, domain: str, **kwargs) -> Tuple[Optional[List[dict]], Optional[str]]:
+src/registrarkit/registrars/api_openprovider.py:758:		filters = dict(kwargs)
+src/registrarkit/registrars/api_openprovider.py:772:	def add_host(self, domain: str, **kwargs) -> Tuple[bool, Optional[str]]:
+src/registrarkit/registrars/api_openprovider.py:774:		rec_type = kwargs.get("type", "A").upper()
+src/registrarkit/registrars/api_openprovider.py:780:			name=self._to_relative_host(kwargs.get("name", "@"), target),
+src/registrarkit/registrars/api_openprovider.py:781:			data=kwargs.get("data", ""),
+src/registrarkit/registrars/api_openprovider.py:782:			ttl=int(kwargs.get("ttl", 3600)),
+src/registrarkit/registrars/api_openprovider.py:783:			priority=kwargs.get("priority", 10) if rec_type in ("MX", "SRV") else None,
+src/registrarkit/registrars/api_openprovider.py:795:	def update_host(self, domain: str, **kwargs) -> Tuple[bool, Optional[str]]:
+src/registrarkit/registrars/api_openprovider.py:797:		rec_type = kwargs.get("type", "A").upper()
+src/registrarkit/registrars/api_openprovider.py:801:		name = self._to_relative_host(kwargs.get("name", "@"), target)
+src/registrarkit/registrars/api_openprovider.py:803:		if "old_data" in kwargs:
+src/registrarkit/registrars/api_openprovider.py:804:			filters["data"] = kwargs["old_data"]
+src/registrarkit/registrars/api_openprovider.py:813:			data=kwargs.get("data", ""),
+src/registrarkit/registrars/api_openprovider.py:814:			ttl=int(kwargs.get("ttl", 3600)),
+src/registrarkit/registrars/api_openprovider.py:815:			priority=kwargs.get("priority", 10) if rec_type in ("MX", "SRV") else None,
+src/registrarkit/registrars/api_openprovider.py:831:	def delete_host(self, domain: str, **kwargs) -> Tuple[bool, Optional[str]]:
+src/registrarkit/registrars/api_openprovider.py:833:		records, err = self.get_host_list(target, **kwargs)
+src/registrarkit/registrars/api_route53.py:68:	def _call(self, client, method: str, **kwargs) -> Tuple[Optional[dict], Optional[str]]:
+src/registrarkit/registrars/api_route53.py:76:			return getattr(client, method)(**kwargs), None
+src/registrarkit/registrars/api_route53.py:119:		session_kwargs = {}
+src/registrarkit/registrars/api_route53.py:121:			session_kwargs["aws_access_key_id"] = api_key
+src/registrarkit/registrars/api_route53.py:122:			session_kwargs["aws_secret_access_key"] = api_secret
+src/registrarkit/registrars/api_route53.py:124:				session_kwargs["aws_session_token"] = api_token
+src/registrarkit/registrars/api_route53.py:127:			self._session = boto3.Session(**session_kwargs)
+src/registrarkit/registrars/api_route53.py:172:			kwargs = {"MaxItems": 100}
+src/registrarkit/registrars/api_route53.py:174:				kwargs["Marker"] = marker
+src/registrarkit/registrars/api_route53.py:176:			res, err = self._call(self._domains_client, "list_domains", **kwargs)
+src/registrarkit/registrars/api_route53.py:302:		kwargs = {"DomainName": domain.lower().strip()}
+src/registrarkit/registrars/api_route53.py:311:				kwargs[aws_role] = self._contact2aws(contacts[std_role])
+src/registrarkit/registrars/api_route53.py:313:		if len(kwargs) == 1:
+src/registrarkit/registrars/api_route53.py:316:		_, err = self._call(self._domains_client, "update_domain_contact", **kwargs)
+src/registrarkit/registrars/api_route53.py:325:	def check_domain(self, domain: str, **kwargs) -> Tuple[Optional[dict], Optional[str]]:
+src/registrarkit/registrars/api_route53.py:346:			kwargs = {"MaxItems": 100}
+src/registrarkit/registrars/api_route53.py:348:				kwargs["Tld"] = tld.lower().strip().lstrip(".")
+src/registrarkit/registrars/api_route53.py:350:				kwargs["Marker"] = marker
+src/registrarkit/registrars/api_route53.py:352:			res, err = self._call(self._domains_client, "list_prices", **kwargs)
+src/registrarkit/registrars/api_route53.py:382:	def register_domain(self, domain: str, years: int = 1, **kwargs) -> Tuple[Optional[dict], Optional[str]]:
+src/registrarkit/registrars/api_route53.py:384:		contacts = kwargs.get("contacts")
+src/registrarkit/registrars/api_route53.py:391:		privacy = bool(kwargs.get("privacy", True))
+src/registrarkit/registrars/api_route53.py:396:			"AutoRenew": bool(kwargs.get("auto_renew", True)),
+src/registrarkit/registrars/api_route53.py:418:	def renew_domain(self, domain: str, years: int = 1, **kwargs) -> Tuple[Optional[dict], Optional[str]]:
+src/registrarkit/registrars/api_route53.py:420:		exp_year = kwargs.get("current_expiry_year")
+src/registrarkit/registrars/api_route53.py:463:	def transfer_domain(self, domain: str, auth_code: str, **kwargs) -> Tuple[Optional[dict], Optional[str]]:
+src/registrarkit/registrars/api_route53.py:465:		contacts = kwargs.get("contacts")
+src/registrarkit/registrars/api_route53.py:472:		privacy = bool(kwargs.get("privacy", True))
+src/registrarkit/registrars/api_route53.py:476:			"DurationInYears": int(kwargs.get("years", 1)),
+src/registrarkit/registrars/api_route53.py:478:			"AutoRenew": bool(kwargs.get("auto_renew", True)),
+src/registrarkit/registrars/api_route53.py:697:			kwargs = {"HostedZoneId": zone_id, "MaxItems": "300"}
+src/registrarkit/registrars/api_route53.py:699:				kwargs["StartRecordName"] = start_name
+src/registrarkit/registrars/api_route53.py:700:				kwargs["StartRecordType"] = start_type
+src/registrarkit/registrars/api_route53.py:702:			res, err = self._call(self._dns_client, "list_resource_record_sets", **kwargs)
+src/registrarkit/registrars/api_route53.py:720:			kwargs = {"MaxItems": "100"}
+src/registrarkit/registrars/api_route53.py:722:				kwargs["Marker"] = marker
+src/registrarkit/registrars/api_route53.py:724:			res, err = self._call(self._dns_client, "list_hosted_zones", **kwargs)
+src/registrarkit/registrars/api_route53.py:740:	def create_zone(self, domain: str, **kwargs) -> Tuple[bool, Optional[str]]:
+src/registrarkit/registrars/api_route53.py:744:			"CallerReference": str(kwargs.get("caller_reference") or uuid.uuid4().hex),
+src/registrarkit/registrars/api_route53.py:746:		if kwargs.get("comment") is not None:
+src/registrarkit/registrars/api_route53.py:747:			params["HostedZoneConfig"] = {"Comment": str(kwargs["comment"])}
+src/registrarkit/registrars/api_route53.py:771:	def get_host_list(self, domain: str, **kwargs) -> Tuple[Optional[List[dict]], Optional[str]]:
+src/registrarkit/registrars/api_route53.py:777:		filters = dict(kwargs)
+src/registrarkit/registrars/api_route53.py:795:	def add_host(self, domain: str, **kwargs) -> Tuple[bool, Optional[str]]:
+src/registrarkit/registrars/api_route53.py:797:		rec_type = kwargs.get("type", "A").upper()
+src/registrarkit/registrars/api_route53.py:805:		fqdn = self._to_fqdn(kwargs.get("name", "@"), target)
+src/registrarkit/registrars/api_route53.py:806:		ttl = int(kwargs.get("ttl", 300))
+src/registrarkit/registrars/api_route53.py:807:		new_val = self._format_rr_value(rec_type, kwargs.get("data", ""), kwargs.get("priority"))
+src/registrarkit/registrars/api_route53.py:845:	def update_host(self, domain: str, **kwargs) -> Tuple[bool, Optional[str]]:
+src/registrarkit/registrars/api_route53.py:847:		rec_type = kwargs.get("type", "A").upper()
+src/registrarkit/registrars/api_route53.py:855:		fqdn = self._to_fqdn(kwargs.get("name", "@"), target)
+src/registrarkit/registrars/api_route53.py:856:		ttl = int(kwargs.get("ttl", 300))
+src/registrarkit/registrars/api_route53.py:857:		new_val = self._format_rr_value(rec_type, kwargs.get("data", ""), kwargs.get("priority"))
+src/registrarkit/registrars/api_route53.py:859:		if "old_data" in kwargs:
+src/registrarkit/registrars/api_route53.py:864:			old_val = self._format_rr_value(rec_type, kwargs["old_data"], kwargs.get("old_priority", kwargs.get("priority")))
+src/registrarkit/registrars/api_route53.py:870:						if r["Value"] != old_val and r["Value"] != kwargs["old_data"]
+src/registrarkit/registrars/api_route53.py:900:	def delete_host(self, domain: str, **kwargs) -> Tuple[bool, Optional[str]]:
+src/registrarkit/registrars/api_route53.py:902:		if kwargs.get("type", "").upper() in ("NS", "SOA"):
+src/registrarkit/registrars/api_route53.py:909:		filters = dict(kwargs)
+src/registrarkit/registrars/api_dynadot.py:399:	def check_domain(self, domain: str, **kwargs) -> Tuple[Optional[dict], Optional[str]]:
+src/registrarkit/registrars/api_dynadot.py:414:	def check_domains(self, domains: List[str], **kwargs) -> Tuple[Optional[List[dict]], Optional[str]]:
+src/registrarkit/registrars/api_dynadot.py:467:	def register_domain(self, domain: str, years: int = 1, **kwargs) -> Tuple[Optional[dict], Optional[str]]:
+src/registrarkit/registrars/api_dynadot.py:470:	def renew_domain(self, domain: str, years: int = 1, **kwargs) -> Tuple[Optional[dict], Optional[str]]:
+src/registrarkit/registrars/api_dynadot.py:476:		if "currency" in kwargs:
+src/registrarkit/registrars/api_dynadot.py:477:			params["currency"] = str(kwargs["currency"]).upper()
+src/registrarkit/registrars/api_dynadot.py:501:	def transfer_domain(self, domain: str, auth_code: str, **kwargs) -> Tuple[Optional[dict], Optional[str]]:
+src/registrarkit/registrars/api_dynadot.py:660:	def get_host_list(self, domain: str, **kwargs) -> Tuple[Optional[List[dict]], Optional[str]]:
+src/registrarkit/registrars/api_dynadot.py:665:		filters = dict(kwargs)
+src/registrarkit/registrars/api_dynadot.py:673:	def add_host(self, domain: str, **kwargs) -> Tuple[bool, Optional[str]]:
+src/registrarkit/registrars/api_dynadot.py:678:		rec_type = kwargs.get("type", "A").upper()
+src/registrarkit/registrars/api_dynadot.py:679:		prio = kwargs.get("priority")
+src/registrarkit/registrars/api_dynadot.py:680:		ttl = int(kwargs.get("ttl", current_ttl or 300))
+src/registrarkit/registrars/api_dynadot.py:683:			name=self._normalize_host(domain, kwargs.get("name", "@")),
+src/registrarkit/registrars/api_dynadot.py:685:			data=kwargs.get("data", ""),
+src/registrarkit/registrars/api_dynadot.py:691:	def update_host(self, domain: str, **kwargs) -> Tuple[bool, Optional[str]]:
+src/registrarkit/registrars/api_dynadot.py:696:		rec_type = kwargs.get("type", "A").upper()
+src/registrarkit/registrars/api_dynadot.py:697:		name = self._normalize_host(domain, kwargs.get("name", "@"))
+src/registrarkit/registrars/api_dynadot.py:698:		ttl = int(kwargs.get("ttl", current_ttl or 300))
+src/registrarkit/registrars/api_dynadot.py:699:		prio = kwargs.get("priority")
+src/registrarkit/registrars/api_dynadot.py:702:		if "old_data" in kwargs:
+src/registrarkit/registrars/api_dynadot.py:703:			filters["data"] = kwargs["old_data"]
+src/registrarkit/registrars/api_dynadot.py:709:			data=kwargs.get("data", ""),
+src/registrarkit/registrars/api_dynadot.py:715:	def delete_host(self, domain: str, **kwargs) -> Tuple[bool, Optional[str]]:
+src/registrarkit/registrars/api_dynadot.py:720:		filters = dict(kwargs)
+src/registrarkit/registrars/api_namebright.py:77:		kwargs = {"headers": self._headers}
+src/registrarkit/registrars/api_namebright.py:79:			kwargs["params"] = params
+src/registrarkit/registrars/api_namebright.py:81:			kwargs["json"] = json_body
+src/registrarkit/registrars/api_namebright.py:83:		resp, err = self._request_http(method, url, **kwargs)
+src/registrarkit/registrars/api_namebright.py:218:	def check_domain(self, domain: str, **kwargs) -> Tuple[Optional[dict], Optional[str]]:
+src/registrarkit/registrars/api_namebright.py:221:	def register_domain(self, domain: str, years: int = 1, **kwargs) -> Tuple[Optional[dict], Optional[str]]:
+src/registrarkit/registrars/api_namebright.py:224:	def renew_domain(self, domain: str, years: int = 1, **kwargs) -> Tuple[Optional[dict], Optional[str]]:
+src/registrarkit/registrars/api_namebright.py:325:	def _build_host_payload(rec_type: str, name: str, data_val: str, kwargs: dict) -> Tuple[Optional[dict], Optional[str]]:
+src/registrarkit/registrars/api_namebright.py:336:				"Priority": int(kwargs.get("priority", 10)),
+src/registrarkit/registrars/api_namebright.py:348:				"Priority": int(kwargs.get("priority", 10)),
+src/registrarkit/registrars/api_namebright.py:356:		if "ttl" in kwargs and kwargs["ttl"] is not None:
+src/registrarkit/registrars/api_namebright.py:357:			payload["TTL"] = int(kwargs["ttl"])
+src/registrarkit/registrars/api_namebright.py:361:	def get_host_list(self, domain: str, **kwargs) -> Tuple[Optional[List[dict]], Optional[str]]:
+src/registrarkit/registrars/api_namebright.py:380:					if not kwargs or self._matches_rr_filters(rr, kwargs):
+src/registrarkit/registrars/api_namebright.py:385:	def add_host(self, domain: str, **kwargs) -> Tuple[bool, Optional[str]]:
+src/registrarkit/registrars/api_namebright.py:387:		rec_type = kwargs.get("type", "A").upper()
+src/registrarkit/registrars/api_namebright.py:391:		name = kwargs.get("name", "@").lower().strip() or "@"
+src/registrarkit/registrars/api_namebright.py:392:		payload, payload_err = self._build_host_payload(rec_type, name, kwargs.get("data", ""), kwargs)
+src/registrarkit/registrars/api_namebright.py:405:	def update_host(self, domain: str, **kwargs) -> Tuple[bool, Optional[str]]:
+src/registrarkit/registrars/api_namebright.py:407:		rec_type = kwargs.get("type", "A").upper()
+src/registrarkit/registrars/api_namebright.py:411:		name = kwargs.get("name", "@").lower().strip() or "@"
+src/registrarkit/registrars/api_namebright.py:412:		rec_id = kwargs.get("id")
+src/registrarkit/registrars/api_namebright.py:416:			if "old_data" in kwargs:
+src/registrarkit/registrars/api_namebright.py:417:				filters["data"] = kwargs["old_data"]
+src/registrarkit/registrars/api_namebright.py:425:		payload, payload_err = self._build_host_payload(rec_type, name, kwargs.get("data", ""), kwargs)
+src/registrarkit/registrars/api_namebright.py:438:	def delete_host(self, domain: str, **kwargs) -> Tuple[bool, Optional[str]]:
+src/registrarkit/registrars/api_namebright.py:440:		records, err = self.get_host_list(target, **kwargs)
+src/registrarkit/registrars/api_inwx.py:358:	def check_domain(self, domain: str, **kwargs) -> Tuple[Optional[dict], Optional[str]]:
+src/registrarkit/registrars/api_inwx.py:370:	def check_domains(self, domains: List[str], **kwargs) -> Tuple[Optional[List[dict]], Optional[str]]:
+src/registrarkit/registrars/api_inwx.py:427:	def register_domain(self, domain: str, years: int = 1, **kwargs) -> Tuple[Optional[dict], Optional[str]]:
+src/registrarkit/registrars/api_inwx.py:429:		resolved, err = self._resolve_contact_ids(kwargs.get("contacts"))
+src/registrarkit/registrars/api_inwx.py:443:			"ns": [str(ns).lower().strip().rstrip(".") for ns in (kwargs.get("nameservers") or self.default_nameservers)],
+src/registrarkit/registrars/api_inwx.py:445:		if "auto_renew" in kwargs:
+src/registrarkit/registrars/api_inwx.py:446:			params["renewalMode"] = "AUTORENEW" if kwargs["auto_renew"] else "AUTOEXPIRE"
+src/registrarkit/registrars/api_inwx.py:458:	def renew_domain(self, domain: str, years: int = 1, **kwargs) -> Tuple[Optional[dict], Optional[str]]:
+src/registrarkit/registrars/api_inwx.py:460:		expiration = kwargs.get("expiration")
+src/registrarkit/registrars/api_inwx.py:498:	def transfer_domain(self, domain: str, auth_code: str, **kwargs) -> Tuple[Optional[dict], Optional[str]]:
+src/registrarkit/registrars/api_inwx.py:504:		if "years" in kwargs:
+src/registrarkit/registrars/api_inwx.py:505:			params["period"] = int(kwargs["years"])
+src/registrarkit/registrars/api_inwx.py:506:		if "nameservers" in kwargs:
+src/registrarkit/registrars/api_inwx.py:507:			params["ns"] = [ns.lower().rstrip(".") for ns in kwargs["nameservers"]]
+src/registrarkit/registrars/api_inwx.py:631:	def create_zone(self, domain: str, **kwargs) -> Tuple[bool, Optional[str]]:
+src/registrarkit/registrars/api_inwx.py:635:			"type": str(kwargs.get("type") or "MASTER").upper(),
+src/registrarkit/registrars/api_inwx.py:636:			"ns": kwargs.get("nameservers") or list(self.default_nameservers),
+src/registrarkit/registrars/api_inwx.py:638:		if kwargs.get("soa_email"):
+src/registrarkit/registrars/api_inwx.py:639:			params["soaEmail"] = str(kwargs["soa_email"])
+src/registrarkit/registrars/api_inwx.py:676:	def get_host_list(self, domain: str, **kwargs) -> Tuple[Optional[List[dict]], Optional[str]]:
+src/registrarkit/registrars/api_inwx.py:682:		filters = dict(kwargs)
+src/registrarkit/registrars/api_inwx.py:696:	def add_host(self, domain: str, **kwargs) -> Tuple[bool, Optional[str]]:
+src/registrarkit/registrars/api_inwx.py:698:		rec_type = kwargs.get("type", "A").upper()
+src/registrarkit/registrars/api_inwx.py:702:		name = self._to_relative_host(kwargs.get("name", "@"), target)
+src/registrarkit/registrars/api_inwx.py:707:			"content": kwargs.get("data", ""),
+src/registrarkit/registrars/api_inwx.py:708:			"ttl": int(kwargs.get("ttl", 3600)),
+src/registrarkit/registrars/api_inwx.py:711:			params["prio"] = int(kwargs.get("priority", 10))
+src/registrarkit/registrars/api_inwx.py:718:	def update_host(self, domain: str, **kwargs) -> Tuple[bool, Optional[str]]:
+src/registrarkit/registrars/api_inwx.py:720:		rec_type = kwargs.get("type", "A").upper()
+src/registrarkit/registrars/api_inwx.py:724:		name = self._to_relative_host(kwargs.get("name", "@"), target)
+src/registrarkit/registrars/api_inwx.py:725:		rec_id = kwargs.get("id")
+src/registrarkit/registrars/api_inwx.py:729:			if "old_data" in kwargs:
+src/registrarkit/registrars/api_inwx.py:730:				filters["data"] = kwargs["old_data"]
+src/registrarkit/registrars/api_inwx.py:742:			"content": kwargs.get("data", ""),
+src/registrarkit/registrars/api_inwx.py:743:			"ttl": int(kwargs.get("ttl", 3600)),
+src/registrarkit/registrars/api_inwx.py:746:			params["prio"] = int(kwargs.get("priority", 10))
+src/registrarkit/registrars/api_inwx.py:753:	def delete_host(self, domain: str, **kwargs) -> Tuple[bool, Optional[str]]:
+src/registrarkit/registrars/api_inwx.py:757:		if list(kwargs.keys()) == ["id"]:
+src/registrarkit/registrars/api_inwx.py:758:			_, del_err = self._rpc("nameserver.deleteRecord", {"id": int(kwargs["id"])})
+src/registrarkit/registrars/api_inwx.py:761:		records, err = self.get_host_list(target, **kwargs)
+src/registrarkit/registrars/api_realtimeregister.py:53:		kwargs: Dict[str, Any] = {"headers": self._headers()}
+src/registrarkit/registrars/api_realtimeregister.py:55:			kwargs["params"] = params
+src/registrarkit/registrars/api_realtimeregister.py:57:			kwargs["json"] = json_body
+src/registrarkit/registrars/api_realtimeregister.py:59:		resp, err = self._request_http(method, url, **kwargs)
+src/registrarkit/registrars/api_realtimeregister.py:185:		**kwargs,
+src/registrarkit/registrars/api_realtimeregister.py:187:		customer = username or kwargs.get("customer")
+src/registrarkit/registrars/api_realtimeregister.py:393:	def check_domain(self, domain: str, **kwargs) -> Tuple[Optional[AvailabilityInfo], Optional[str]]:
+src/registrarkit/registrars/api_realtimeregister.py:462:	def register_domain(self, domain: str, years: int = 1, **kwargs) -> Tuple[Optional[dict], Optional[str]]:
+src/registrarkit/registrars/api_realtimeregister.py:467:		customer = kwargs.get("customer") or self._customer
+src/registrarkit/registrars/api_realtimeregister.py:468:		registrant = kwargs.get("registrant")
+src/registrarkit/registrars/api_realtimeregister.py:476:			"autoRenew": bool(kwargs.get("auto_renew", False)),
+src/registrarkit/registrars/api_realtimeregister.py:477:			"privacyProtect": bool(kwargs.get("privacy", False)),
+src/registrarkit/registrars/api_realtimeregister.py:479:		if kwargs.get("nameservers"):
+src/registrarkit/registrars/api_realtimeregister.py:480:			payload["ns"] = [str(ns).lower().strip().rstrip(".") for ns in kwargs["nameservers"]]
+src/registrarkit/registrars/api_realtimeregister.py:481:		if kwargs.get("contacts"):
+src/registrarkit/registrars/api_realtimeregister.py:482:			payload["contacts"] = kwargs["contacts"]
+src/registrarkit/registrars/api_realtimeregister.py:495:	def renew_domain(self, domain: str, years: int = 1, **kwargs) -> Tuple[Optional[RenewalInfo], Optional[str]]:
+src/registrarkit/registrars/api_realtimeregister.py:524:	def transfer_domain(self, domain: str, auth_code: str, **kwargs) -> Tuple[Optional[TransferInfo], Optional[str]]:
+src/registrarkit/registrars/api_realtimeregister.py:529:		customer = kwargs.get("customer") or self._customer
+src/registrarkit/registrars/api_realtimeregister.py:530:		registrant = kwargs.get("registrant")
+src/registrarkit/registrars/api_realtimeregister.py:538:			"autoRenew": bool(kwargs.get("auto_renew", False)),
+src/registrarkit/registrars/api_realtimeregister.py:540:		if kwargs.get("nameservers"):
+src/registrarkit/registrars/api_realtimeregister.py:541:			payload["ns"] = [str(ns).lower().strip().rstrip(".") for ns in kwargs["nameservers"]]
+src/registrarkit/registrars/api_realtimeregister.py:643:	def create_zone(self, domain: str, **kwargs) -> Tuple[bool, Optional[str]]:
+src/registrarkit/registrars/api_realtimeregister.py:650:			"service": kwargs.get("service", "BASIC"),
+src/registrarkit/registrars/api_realtimeregister.py:651:			"master": kwargs.get("master", False),
+src/registrarkit/registrars/api_realtimeregister.py:674:	def get_host_list(self, domain: str, **kwargs) -> Tuple[Optional[List[DNSRecord]], Optional[str]]:
+src/registrarkit/registrars/api_realtimeregister.py:699:			if self._matches_rr_filters(rr, kwargs):
+src/registrarkit/registrars/api_realtimeregister.py:704:	def add_host(self, domain: str, **kwargs) -> Tuple[bool, Optional[str]]:
+src/registrarkit/registrars/api_realtimeregister.py:719:			"name": self._to_fqdn_host(kwargs.get("name", "@"), clean),
+src/registrarkit/registrars/api_realtimeregister.py:720:			"type": str(kwargs.get("type", "A")).upper().strip(),
+src/registrarkit/registrars/api_realtimeregister.py:721:			"content": str(kwargs.get("data", "")),
+src/registrarkit/registrars/api_realtimeregister.py:722:			"ttl": int(kwargs.get("ttl", 3600)),
+src/registrarkit/registrars/api_realtimeregister.py:725:			new_rec["prio"] = int(kwargs.get("priority", 10))
+src/registrarkit/registrars/api_realtimeregister.py:733:	def update_host(self, domain: str, **kwargs) -> Tuple[bool, Optional[str]]:
+src/registrarkit/registrars/api_realtimeregister.py:746:		target_name = self._to_fqdn_host(kwargs.get("name", "@"), clean)
+src/registrarkit/registrars/api_realtimeregister.py:747:		target_type = str(kwargs.get("type", "A")).upper().strip()
+src/registrarkit/registrars/api_realtimeregister.py:756:				rec["content"] = str(kwargs.get("data", ""))
+src/registrarkit/registrars/api_realtimeregister.py:757:				if "ttl" in kwargs:
+src/registrarkit/registrars/api_realtimeregister.py:758:					rec["ttl"] = int(kwargs["ttl"])
+src/registrarkit/registrars/api_realtimeregister.py:759:				if target_type in ("MX", "SRV") and kwargs.get("priority") is not None:
+src/registrarkit/registrars/api_realtimeregister.py:760:					rec["prio"] = int(kwargs["priority"])
+src/registrarkit/registrars/api_realtimeregister.py:772:	def delete_host(self, domain: str, **kwargs) -> Tuple[bool, Optional[str]]:
+src/registrarkit/registrars/api_realtimeregister.py:796:			if not self._matches_rr_filters(rr, kwargs):
+src/registrarkit/registrars/api_porkbun.py:173:	def check_domain(self, domain: str, **kwargs) -> Tuple[Optional[dict], Optional[str]]:
+src/registrarkit/registrars/api_porkbun.py:235:	def register_domain(self, domain: str, years: int = 1, **kwargs) -> Tuple[Optional[dict], Optional[str]]:
+src/registrarkit/registrars/api_porkbun.py:334:	def get_host_list(self, domain: str, **kwargs) -> Tuple[Optional[List[dict]], Optional[str]]:
+src/registrarkit/registrars/api_porkbun.py:341:		if kwargs:
+src/registrarkit/registrars/api_porkbun.py:342:			records = [r for r in records if self._matches_filters(r, kwargs)]
+src/registrarkit/registrars/api_porkbun.py:345:	def add_host(self, domain: str, **kwargs) -> Tuple[bool, Optional[str]]:
+src/registrarkit/registrars/api_porkbun.py:347:		name = kwargs.get("name", "@").lower().strip()
+src/registrarkit/registrars/api_porkbun.py:353:			"type": kwargs.get("type", "A").upper(),
+src/registrarkit/registrars/api_porkbun.py:354:			"content": kwargs.get("data", ""),
+src/registrarkit/registrars/api_porkbun.py:355:			"ttl": str(kwargs.get("ttl", 600)),
+src/registrarkit/registrars/api_porkbun.py:357:		if "priority" in kwargs and kwargs["priority"] is not None:
+src/registrarkit/registrars/api_porkbun.py:358:			payload["prio"] = str(kwargs["priority"])
+src/registrarkit/registrars/api_porkbun.py:365:	def update_host(self, domain: str, **kwargs) -> Tuple[bool, Optional[str]]:
+src/registrarkit/registrars/api_porkbun.py:367:		rec_type = kwargs.get("type", "A").upper()
+src/registrarkit/registrars/api_porkbun.py:368:		name = kwargs.get("name", "@").lower().strip() or "@"
+src/registrarkit/registrars/api_porkbun.py:369:		rec_id = kwargs.get("id")
+src/registrarkit/registrars/api_porkbun.py:373:			if "old_data" in kwargs:
+src/registrarkit/registrars/api_porkbun.py:374:				filters["data"] = kwargs["old_data"]
+src/registrarkit/registrars/api_porkbun.py:385:			"content": kwargs.get("data", ""),
+src/registrarkit/registrars/api_porkbun.py:386:			"ttl": str(kwargs.get("ttl", 600)),
+src/registrarkit/registrars/api_porkbun.py:388:		if "priority" in kwargs and kwargs["priority"] is not None:
+src/registrarkit/registrars/api_porkbun.py:389:			payload["prio"] = str(kwargs["priority"])
+src/registrarkit/registrars/api_porkbun.py:396:	def delete_host(self, domain: str, **kwargs) -> Tuple[bool, Optional[str]]:
+src/registrarkit/registrars/api_porkbun.py:400:		if list(kwargs.keys()) == ["id"]:
+src/registrarkit/registrars/api_porkbun.py:401:			_, err = self._request(f"dns/delete/{target}/{kwargs['id']}")
+src/registrarkit/registrars/api_porkbun.py:404:		records, err = self.get_host_list(target, **kwargs)
+src/registrarkit/registrars/api_namecheap.py:356:	def check_domain(self, domain: str, **kwargs) -> Tuple[Optional[dict], Optional[str]]:
+src/registrarkit/registrars/api_namecheap.py:370:	def check_domains(self, domains: List[str], **kwargs) -> Tuple[Optional[List[dict]], Optional[str]]:
+src/registrarkit/registrars/api_namecheap.py:456:	def register_domain(self, domain: str, years: int = 1, **kwargs) -> Tuple[Optional[dict], Optional[str]]:
+src/registrarkit/registrars/api_namecheap.py:458:		contacts = kwargs.get("contacts")
+src/registrarkit/registrars/api_namecheap.py:477:		nameservers = kwargs.get("nameservers")
+src/registrarkit/registrars/api_namecheap.py:481:		if "privacy" in kwargs:
+src/registrarkit/registrars/api_namecheap.py:482:			flag = "yes" if kwargs["privacy"] else "no"
+src/registrarkit/registrars/api_namecheap.py:486:		if "promo_code" in kwargs and kwargs["promo_code"]:
+src/registrarkit/registrars/api_namecheap.py:487:			params["PromotionCode"] = str(kwargs["promo_code"])
+src/registrarkit/registrars/api_namecheap.py:508:	def renew_domain(self, domain: str, years: int = 1, **kwargs) -> Tuple[Optional[dict], Optional[str]]:
+src/registrarkit/registrars/api_namecheap.py:514:		if "promo_code" in kwargs:
+src/registrarkit/registrars/api_namecheap.py:515:			params["PromotionCode"] = str(kwargs["promo_code"])
+src/registrarkit/registrars/api_namecheap.py:531:	def transfer_domain(self, domain: str, auth_code: str, **kwargs) -> Tuple[Optional[dict], Optional[str]]:
+src/registrarkit/registrars/api_namecheap.py:535:			"Years": str(int(kwargs.get("years", 1))),
+src/registrarkit/registrars/api_namecheap.py:538:		if "promo_code" in kwargs:
+src/registrarkit/registrars/api_namecheap.py:539:			params["PromotionCode"] = str(kwargs["promo_code"])
+src/registrarkit/registrars/api_namecheap.py:727:	def get_host_list(self, domain: str, **kwargs) -> Tuple[Optional[List[dict]], Optional[str]]:
+src/registrarkit/registrars/api_namecheap.py:732:		if kwargs:
+src/registrarkit/registrars/api_namecheap.py:733:			hosts = [rr for rr in hosts if self._matches_rr_filters(rr, kwargs)]
+src/registrarkit/registrars/api_namecheap.py:736:	def add_host(self, domain: str, **kwargs) -> Tuple[bool, Optional[str]]:
+src/registrarkit/registrars/api_namecheap.py:737:		rec_type = kwargs.get("type", "A").upper()
+src/registrarkit/registrars/api_namecheap.py:746:			name=kwargs.get("name", "@"),
+src/registrarkit/registrars/api_namecheap.py:748:			data=kwargs.get("data", ""),
+src/registrarkit/registrars/api_namecheap.py:749:			ttl=int(kwargs.get("ttl", 1800)),
+src/registrarkit/registrars/api_namecheap.py:750:			priority=kwargs.get("priority", 10) if rec_type in ("MX", "SRV") else None,
+src/registrarkit/registrars/api_namecheap.py:754:	def update_host(self, domain: str, **kwargs) -> Tuple[bool, Optional[str]]:
+src/registrarkit/registrars/api_namecheap.py:755:		rec_type = kwargs.get("type", "A").upper()
+src/registrarkit/registrars/api_namecheap.py:763:		name = kwargs.get("name", "@").lower().strip() or "@"
+src/registrarkit/registrars/api_namecheap.py:765:		if "id" in kwargs and kwargs["id"]:
+src/registrarkit/registrars/api_namecheap.py:766:			filters = {"id": str(kwargs["id"])}
+src/registrarkit/registrars/api_namecheap.py:769:			if "old_data" in kwargs:
+src/registrarkit/registrars/api_namecheap.py:770:				filters["data"] = kwargs["old_data"]
+src/registrarkit/registrars/api_namecheap.py:776:			data=kwargs.get("data", ""),
+src/registrarkit/registrars/api_namecheap.py:777:			ttl=int(kwargs.get("ttl", 1800)),
+src/registrarkit/registrars/api_namecheap.py:778:			priority=kwargs.get("priority", 10) if rec_type in ("MX", "SRV") else None,
+src/registrarkit/registrars/api_namecheap.py:782:	def delete_host(self, domain: str, **kwargs) -> Tuple[bool, Optional[str]]:
+src/registrarkit/registrars/api_namecheap.py:787:		remaining = [rr for rr in hosts if not self._matches_rr_filters(rr, kwargs)]
+src/registrarkit/registrars/api_namesilo.py:335:	def check_domain(self, domain: str, **kwargs) -> Tuple[Optional[dict], Optional[str]]:
+src/registrarkit/registrars/api_namesilo.py:336:		results, err = self.check_domains([domain], **kwargs)
+src/registrarkit/registrars/api_namesilo.py:343:	def check_domains(self, domains: List[str], **kwargs) -> Tuple[Optional[List[dict]], Optional[str]]:
+src/registrarkit/registrars/api_namesilo.py:420:	def register_domain(self, domain: str, years: int = 1, **kwargs) -> Tuple[Optional[dict], Optional[str]]:
+src/registrarkit/registrars/api_namesilo.py:425:			"private": "1" if kwargs.get("privacy", True) else "0",
+src/registrarkit/registrars/api_namesilo.py:426:			"auto_renew": "1" if kwargs.get("auto_renew", False) else "0",
+src/registrarkit/registrars/api_namesilo.py:428:		nameservers = kwargs.get("nameservers")
+src/registrarkit/registrars/api_namesilo.py:432:		if "promo_code" in kwargs and kwargs["promo_code"]:
+src/registrarkit/registrars/api_namesilo.py:433:			params["coupon"] = str(kwargs["promo_code"])
+src/registrarkit/registrars/api_namesilo.py:453:	def renew_domain(self, domain: str, years: int = 1, **kwargs) -> Tuple[Optional[dict], Optional[str]]:
+src/registrarkit/registrars/api_namesilo.py:459:		if "promo_code" in kwargs and kwargs["promo_code"]:
+src/registrarkit/registrars/api_namesilo.py:460:			params["coupon"] = str(kwargs["promo_code"])
+src/registrarkit/registrars/api_namesilo.py:478:	def transfer_domain(self, domain: str, auth_code: str, **kwargs) -> Tuple[Optional[dict], Optional[str]]:
+src/registrarkit/registrars/api_namesilo.py:483:			"auto_renew": "1" if kwargs.get("auto_renew", False) else "0",
+src/registrarkit/registrars/api_namesilo.py:484:			"private": "1" if kwargs.get("privacy", True) else "0",
+src/registrarkit/registrars/api_namesilo.py:486:		if "promo_code" in kwargs and kwargs["promo_code"]:
+src/registrarkit/registrars/api_namesilo.py:487:			params["coupon"] = str(kwargs["promo_code"])
+src/registrarkit/registrars/api_namesilo.py:606:	def get_host_list(self, domain: str, **kwargs) -> Tuple[Optional[List[dict]], Optional[str]]:
+src/registrarkit/registrars/api_namesilo.py:612:		filters = dict(kwargs)
+src/registrarkit/registrars/api_namesilo.py:626:	def add_host(self, domain: str, **kwargs) -> Tuple[bool, Optional[str]]:
+src/registrarkit/registrars/api_namesilo.py:628:		rec_type = kwargs.get("type", "A").upper()
+src/registrarkit/registrars/api_namesilo.py:632:		name = self._to_relative_host(kwargs.get("name", "@"), target)
+src/registrarkit/registrars/api_namesilo.py:640:			"rrvalue": kwargs.get("data", ""),
+src/registrarkit/registrars/api_namesilo.py:641:			"rrttl": str(kwargs.get("ttl", 3600)),
+src/registrarkit/registrars/api_namesilo.py:644:			params["rrdistance"] = str(kwargs.get("priority", 10))
+src/registrarkit/registrars/api_namesilo.py:651:	def update_host(self, domain: str, **kwargs) -> Tuple[bool, Optional[str]]:
+src/registrarkit/registrars/api_namesilo.py:653:		rec_type = kwargs.get("type", "A").upper()
+src/registrarkit/registrars/api_namesilo.py:657:		name = self._to_relative_host(kwargs.get("name", "@"), target)
+src/registrarkit/registrars/api_namesilo.py:658:		rec_id = kwargs.get("id")
+src/registrarkit/registrars/api_namesilo.py:662:			if "old_data" in kwargs:
+src/registrarkit/registrars/api_namesilo.py:663:				filters["data"] = kwargs["old_data"]
+src/registrarkit/registrars/api_namesilo.py:675:			"rrvalue": kwargs.get("data", ""),
+src/registrarkit/registrars/api_namesilo.py:676:			"rrttl": str(kwargs.get("ttl", 3600)),
+src/registrarkit/registrars/api_namesilo.py:679:			params["rrdistance"] = str(kwargs.get("priority", 10))
+src/registrarkit/registrars/api_namesilo.py:686:	def delete_host(self, domain: str, **kwargs) -> Tuple[bool, Optional[str]]:
+src/registrarkit/registrars/api_namesilo.py:690:		if list(kwargs.keys()) == ["id"]:
+src/registrarkit/registrars/api_namesilo.py:693:				"rrid": str(kwargs["id"]),
+src/registrarkit/registrars/api_namesilo.py:697:		records, err = self.get_host_list(target, **kwargs)
+src/registrarkit/registrars/api_joker.py:390:	def check_domain(self, domain: str, **kwargs) -> Tuple[Optional[dict], Optional[str]]:
+src/registrarkit/registrars/api_joker.py:409:	def register_domain(self, domain: str, years: int = 1, **kwargs) -> Tuple[Optional[dict], Optional[str]]:
+src/registrarkit/registrars/api_joker.py:415:		handles = self._extract_contact_handles(kwargs.get("contacts"))
+src/registrarkit/registrars/api_joker.py:420:		nameservers = kwargs.get("nameservers")
+src/registrarkit/registrars/api_joker.py:423:		if "auto_renew" in kwargs:
+src/registrarkit/registrars/api_joker.py:424:			params["autorenew"] = "1" if kwargs["auto_renew"] else "0"
+src/registrarkit/registrars/api_joker.py:436:	def renew_domain(self, domain: str, years: int = 1, **kwargs) -> Tuple[Optional[dict], Optional[str]]:
+src/registrarkit/registrars/api_joker.py:442:		if "current_expiry_year" in kwargs and kwargs["current_expiry_year"] is not None:
+src/registrarkit/registrars/api_joker.py:443:			params["expyear"] = str(kwargs["current_expiry_year"])
+src/registrarkit/registrars/api_joker.py:472:	def transfer_domain(self, domain: str, auth_code: str, **kwargs) -> Tuple[Optional[dict], Optional[str]]:
+src/registrarkit/registrars/api_joker.py:478:		params.update(self._extract_contact_handles(kwargs.get("contacts")))
+src/registrarkit/registrars/api_joker.py:630:	def get_host_list(self, domain: str, **kwargs) -> Tuple[Optional[List[dict]], Optional[str]]:
+src/registrarkit/registrars/api_joker.py:635:		if kwargs:
+src/registrarkit/registrars/api_joker.py:636:			hosts = [rr for rr in hosts if self._matches_rr_filters(rr, kwargs)]
+src/registrarkit/registrars/api_joker.py:639:	def add_host(self, domain: str, **kwargs) -> Tuple[bool, Optional[str]]:
+src/registrarkit/registrars/api_joker.py:644:		rec_type = kwargs.get("type", "A").upper()
+src/registrarkit/registrars/api_joker.py:649:			name=kwargs.get("name", "@"),
+src/registrarkit/registrars/api_joker.py:651:			data=kwargs.get("data", ""),
+src/registrarkit/registrars/api_joker.py:652:			priority=kwargs.get("priority"),
+src/registrarkit/registrars/api_joker.py:653:			ttl=int(kwargs.get("ttl", 86400)),
+src/registrarkit/registrars/api_joker.py:663:	def update_host(self, domain: str, **kwargs) -> Tuple[bool, Optional[str]]:
+src/registrarkit/registrars/api_joker.py:668:		rec_type = kwargs.get("type", "A").upper()
+src/registrarkit/registrars/api_joker.py:672:		name = kwargs.get("name", "@").lower().strip() or "@"
+src/registrarkit/registrars/api_joker.py:674:		if "old_data" in kwargs:
+src/registrarkit/registrars/api_joker.py:675:			filters["data"] = kwargs["old_data"]
+src/registrarkit/registrars/api_joker.py:681:			data=kwargs.get("data", ""),
+src/registrarkit/registrars/api_joker.py:682:			priority=kwargs.get("priority"),
+src/registrarkit/registrars/api_joker.py:683:			ttl=int(kwargs.get("ttl", 86400)),
+src/registrarkit/registrars/api_joker.py:687:	def delete_host(self, domain: str, **kwargs) -> Tuple[bool, Optional[str]]:
+src/registrarkit/registrars/api_joker.py:692:		remaining = [rr for rr in hosts if not self._matches_rr_filters(rr, kwargs)]
+src/registrarkit/registrars/api_gname.py:285:	def check_domain(self, domain: str, **kwargs) -> Tuple[Optional[dict], Optional[str]]:
+src/registrarkit/registrars/api_gname.py:313:	def register_domain(self, domain: str, years: int = 1, **kwargs) -> Tuple[Optional[dict], Optional[str]]:
+src/registrarkit/registrars/api_gname.py:317:		template_id = kwargs.get("template_id")
+src/registrarkit/registrars/api_gname.py:321:		nameservers = kwargs.get("nameservers")
+src/registrarkit/registrars/api_gname.py:328:		premium_price = kwargs.get("premium_price")
+src/registrarkit/registrars/api_gname.py:343:	def renew_domain(self, domain: str, years: int = 1, **kwargs) -> Tuple[Optional[dict], Optional[str]]:
+src/registrarkit/registrars/api_gname.py:349:		premium_price = kwargs.get("premium_price")
+src/registrarkit/registrars/api_gname.py:393:	def transfer_domain(self, domain: str, auth_code: str, **kwargs) -> Tuple[Optional[dict], Optional[str]]:
+src/registrarkit/registrars/api_gname.py:400:		premium_price = kwargs.get("premium_price")
+src/registrarkit/registrars/api_gname.py:571:	def get_host_list(self, domain: str, **kwargs) -> Tuple[Optional[List[dict]], Optional[str]]:
+src/registrarkit/registrars/api_gname.py:591:				if not kwargs or self._matches_rr_filters(rr, kwargs):
+src/registrarkit/registrars/api_gname.py:600:	def add_host(self, domain: str, **kwargs) -> Tuple[bool, Optional[str]]:
+src/registrarkit/registrars/api_gname.py:602:		rec_type = kwargs.get("type", "A").upper()
+src/registrarkit/registrars/api_gname.py:609:			"zj": kwargs.get("name", "@").lower().strip() or "@",
+src/registrarkit/registrars/api_gname.py:610:			"jlz": kwargs.get("data", ""),
+src/registrarkit/registrars/api_gname.py:611:			"mx": str(kwargs.get("priority", 10 if rec_type in ("MX", "SRV") else 0)),
+src/registrarkit/registrars/api_gname.py:612:			"ttl": str(kwargs.get("ttl", 600)),
+src/registrarkit/registrars/api_gname.py:613:			"xl": str(kwargs.get("router", "0")),
+src/registrarkit/registrars/api_gname.py:621:	def update_host(self, domain: str, **kwargs) -> Tuple[bool, Optional[str]]:
+src/registrarkit/registrars/api_gname.py:623:		rec_type = kwargs.get("type", "A").upper()
+src/registrarkit/registrars/api_gname.py:627:		name = kwargs.get("name", "@").lower().strip() or "@"
+src/registrarkit/registrars/api_gname.py:628:		rec_id = kwargs.get("id")
+src/registrarkit/registrars/api_gname.py:632:			if "old_data" in kwargs:
+src/registrarkit/registrars/api_gname.py:633:				filters["data"] = kwargs["old_data"]
+src/registrarkit/registrars/api_gname.py:646:			"jlz": kwargs.get("data", ""),
+src/registrarkit/registrars/api_gname.py:647:			"mx": str(kwargs.get("priority", 10 if rec_type in ("MX", "SRV") else 0)),
+src/registrarkit/registrars/api_gname.py:648:			"ttl": str(kwargs.get("ttl", 600)),
+src/registrarkit/registrars/api_gname.py:649:			"xl": str(kwargs.get("router", "0")),
+src/registrarkit/registrars/api_gname.py:657:	def delete_host(self, domain: str, **kwargs) -> Tuple[bool, Optional[str]]:
+src/registrarkit/registrars/api_gname.py:660:		if not kwargs:
+src/registrarkit/registrars/api_gname.py:664:		if list(kwargs.keys()) == ["id"]:
+src/registrarkit/registrars/api_gname.py:667:				"jxid": str(kwargs["id"]),
+src/registrarkit/registrars/api_gname.py:671:		if list(kwargs.keys()) == ["type"]:
+src/registrarkit/registrars/api_gname.py:672:			rec_type = str(kwargs["type"]).upper()
+src/registrarkit/registrars/api_gname.py:680:		records, err = self.get_host_list(target, **kwargs)
+src/registrarkit/registrars/api_enom.py:328:	def check_domain(self, domain: str, **kwargs) -> Tuple[Optional[dict], Optional[str]]:
+src/registrarkit/registrars/api_enom.py:346:	def check_domains(self, domains: List[str], **kwargs) -> Tuple[Optional[List[dict]], Optional[str]]:
+src/registrarkit/registrars/api_enom.py:403:	def register_domain(self, domain: str, years: int = 1, **kwargs) -> Tuple[Optional[dict], Optional[str]]:
+src/registrarkit/registrars/api_enom.py:411:		nameservers = kwargs.get("nameservers")
+src/registrarkit/registrars/api_enom.py:418:		if "auto_renew" in kwargs:
+src/registrarkit/registrars/api_enom.py:419:			params["RenewName"] = "1" if kwargs["auto_renew"] else "0"
+src/registrarkit/registrars/api_enom.py:421:		contacts = kwargs.get("contacts")
+src/registrarkit/registrars/api_enom.py:451:	def renew_domain(self, domain: str, years: int = 1, **kwargs) -> Tuple[Optional[dict], Optional[str]]:
+src/registrarkit/registrars/api_enom.py:485:	def transfer_domain(self, domain: str, auth_code: str, **kwargs) -> Tuple[Optional[dict], Optional[str]]:
+src/registrarkit/registrars/api_enom.py:620:	def get_host_list(self, domain: str, **kwargs) -> Tuple[Optional[List[dict]], Optional[str]]:
+src/registrarkit/registrars/api_enom.py:625:		if kwargs:
+src/registrarkit/registrars/api_enom.py:626:			hosts = [rr for rr in hosts if self._matches_rr_filters(rr, kwargs)]
+src/registrarkit/registrars/api_enom.py:629:	def add_host(self, domain: str, **kwargs) -> Tuple[bool, Optional[str]]:
+src/registrarkit/registrars/api_enom.py:634:		rec_type = kwargs.get("type", "A").upper()
+src/registrarkit/registrars/api_enom.py:639:			name=kwargs.get("name", "@"),
+src/registrarkit/registrars/api_enom.py:641:			data=kwargs.get("data", ""),
+src/registrarkit/registrars/api_enom.py:642:			ttl=int(kwargs.get("ttl", 1800)),
+src/registrarkit/registrars/api_enom.py:643:			priority=kwargs.get("priority", 10) if rec_type == "MX" else None,
+src/registrarkit/registrars/api_enom.py:647:	def update_host(self, domain: str, **kwargs) -> Tuple[bool, Optional[str]]:
+src/registrarkit/registrars/api_enom.py:652:		rec_type = kwargs.get("type", "A").upper()
+src/registrarkit/registrars/api_enom.py:656:		name = kwargs.get("name", "@").lower().strip() or "@"
+src/registrarkit/registrars/api_enom.py:658:		if "id" in kwargs and kwargs["id"]:
+src/registrarkit/registrars/api_enom.py:659:			filters = {"id": str(kwargs["id"])}
+src/registrarkit/registrars/api_enom.py:662:			if "old_data" in kwargs:
+src/registrarkit/registrars/api_enom.py:663:				filters["data"] = kwargs["old_data"]
+src/registrarkit/registrars/api_enom.py:669:			data=kwargs.get("data", ""),
+src/registrarkit/registrars/api_enom.py:670:			ttl=int(kwargs.get("ttl", 1800)),
+src/registrarkit/registrars/api_enom.py:671:			priority=kwargs.get("priority", 10) if rec_type == "MX" else None,
+src/registrarkit/registrars/api_enom.py:675:	def delete_host(self, domain: str, **kwargs) -> Tuple[bool, Optional[str]]:
+src/registrarkit/registrars/api_enom.py:680:		remaining = [rr for rr in hosts if not self._matches_rr_filters(rr, kwargs)]
+src/registrarkit/registrars/api_cloudflare.py:81:		kwargs = {"headers": self._headers}
+src/registrarkit/registrars/api_cloudflare.py:83:			kwargs["params"] = params
+src/registrarkit/registrars/api_cloudflare.py:85:			kwargs["json"] = json_body
+src/registrarkit/registrars/api_cloudflare.py:87:		resp, err = self._request_http(method, url, **kwargs)
+src/registrarkit/registrars/api_cloudflare.py:272:	def check_domain(self, domain: str, **kwargs) -> Tuple[Optional[dict], Optional[str]]:
+src/registrarkit/registrars/api_cloudflare.py:275:	def register_domain(self, domain: str, years: int = 1, **kwargs) -> Tuple[Optional[dict], Optional[str]]:
+src/registrarkit/registrars/api_cloudflare.py:350:	def create_zone(self, domain: str, **kwargs) -> Tuple[bool, Optional[str]]:
+src/registrarkit/registrars/api_cloudflare.py:354:			"type": str(kwargs.get("zone_type") or "full").lower(),
+src/registrarkit/registrars/api_cloudflare.py:356:		account_id = kwargs.get("account_id") or self._account_id
+src/registrarkit/registrars/api_cloudflare.py:417:	def get_host_list(self, domain: str, **kwargs) -> Tuple[Optional[List[dict]], Optional[str]]:
+src/registrarkit/registrars/api_cloudflare.py:439:				if not kwargs or self._matches_rr_filters(rr, kwargs):
+src/registrarkit/registrars/api_cloudflare.py:450:	def add_host(self, domain: str, **kwargs) -> Tuple[bool, Optional[str]]:
+src/registrarkit/registrars/api_cloudflare.py:456:		rec_type = kwargs.get("type", "A").upper()
+src/registrarkit/registrars/api_cloudflare.py:457:		name = self._to_relative_host(kwargs.get("name", "@"), target)
+src/registrarkit/registrars/api_cloudflare.py:463:			"ttl": int(kwargs.get("ttl", 1)),  # 1 = Auto in Cloudflare
+src/registrarkit/registrars/api_cloudflare.py:464:			"proxied": bool(kwargs.get("proxied", False)),
+src/registrarkit/registrars/api_cloudflare.py:467:			srv_data, srv_err = self._build_srv_data(kwargs.get("data", ""), kwargs.get("priority"))
+src/registrarkit/registrars/api_cloudflare.py:472:			payload["content"] = kwargs.get("data", "")
+src/registrarkit/registrars/api_cloudflare.py:474:				payload["priority"] = int(kwargs.get("priority", 10))
+src/registrarkit/registrars/api_cloudflare.py:481:	def update_host(self, domain: str, **kwargs) -> Tuple[bool, Optional[str]]:
+src/registrarkit/registrars/api_cloudflare.py:488:		rec_id = kwargs.get("id")
+src/registrarkit/registrars/api_cloudflare.py:489:		rec_type = kwargs.get("type", "A").upper()
+src/registrarkit/registrars/api_cloudflare.py:490:		name = self._to_relative_host(kwargs.get("name", "@"), target)
+src/registrarkit/registrars/api_cloudflare.py:495:			if "old_data" in kwargs:
+src/registrarkit/registrars/api_cloudflare.py:496:				filters["data"] = kwargs["old_data"]
+src/registrarkit/registrars/api_cloudflare.py:508:			"ttl": int(kwargs.get("ttl", 1)),
+src/registrarkit/registrars/api_cloudflare.py:509:			"proxied": bool(kwargs.get("proxied", False)),
+src/registrarkit/registrars/api_cloudflare.py:512:			srv_data, srv_err = self._build_srv_data(kwargs.get("data", ""), kwargs.get("priority"))
+src/registrarkit/registrars/api_cloudflare.py:517:			payload["content"] = kwargs.get("data", "")
+src/registrarkit/registrars/api_cloudflare.py:519:				payload["priority"] = int(kwargs.get("priority", 10))
+src/registrarkit/registrars/api_cloudflare.py:526:	def delete_host(self, domain: str, **kwargs) -> Tuple[bool, Optional[str]]:
+src/registrarkit/registrars/api_cloudflare.py:535:		if list(kwargs.keys()) == ["id"]:
+src/registrarkit/registrars/api_cloudflare.py:536:			_, del_err = self._request("DELETE", f"zones/{zone_id}/dns_records/{kwargs['id']}")
+src/registrarkit/registrars/api_cloudflare.py:539:		records, err = self.get_host_list(target, **kwargs)
+src/registrarkit/registrars/api_netim.py:54:		kwargs: Dict[str, Any] = {"headers": self._headers()}
+src/registrarkit/registrars/api_netim.py:56:			kwargs["params"] = params
+src/registrarkit/registrars/api_netim.py:58:			kwargs["json"] = json_body
+src/registrarkit/registrars/api_netim.py:60:			kwargs["auth"] = auth
+src/registrarkit/registrars/api_netim.py:62:		resp, err = self._request_http(method, url, **kwargs)
+src/registrarkit/registrars/api_netim.py:145:		**kwargs,
+src/registrarkit/registrars/api_netim.py:326:	def check_domain(self, domain: str, **kwargs) -> Tuple[Optional[AvailabilityInfo], Optional[str]]:
+src/registrarkit/registrars/api_netim.py:345:	def register_domain(self, domain: str, years: int = 1, **kwargs) -> Tuple[Optional[dict], Optional[str]]:
+src/registrarkit/registrars/api_netim.py:350:		id_owner = kwargs.get("id_owner") or kwargs.get("registrant")
+src/registrarkit/registrars/api_netim.py:354:		ns_list = kwargs.get("nameservers") or []
+src/registrarkit/registrars/api_netim.py:357:			"idAdmin": str(kwargs.get("id_admin", id_owner)),
+src/registrarkit/registrars/api_netim.py:358:			"idTech": str(kwargs.get("id_tech", id_owner)),
+src/registrarkit/registrars/api_netim.py:359:			"idBilling": str(kwargs.get("id_billing", id_owner)),
+src/registrarkit/registrars/api_netim.py:375:	def renew_domain(self, domain: str, years: int = 1, **kwargs) -> Tuple[Optional[RenewalInfo], Optional[str]]:
+src/registrarkit/registrars/api_netim.py:405:	def transfer_domain(self, domain: str, auth_code: str, **kwargs) -> Tuple[Optional[TransferInfo], Optional[str]]:
+src/registrarkit/registrars/api_netim.py:410:		id_owner = kwargs.get("id_owner") or kwargs.get("registrant")
+src/registrarkit/registrars/api_netim.py:417:			"idAdmin": str(kwargs.get("id_admin", id_owner)),
+src/registrarkit/registrars/api_netim.py:418:			"idTech": str(kwargs.get("id_tech", id_owner)),
+src/registrarkit/registrars/api_netim.py:419:			"idBilling": str(kwargs.get("id_billing", id_owner)),
+src/registrarkit/registrars/api_netim.py:421:		for i, ns in enumerate((kwargs.get("nameservers") or [])[:5], start=1):
+src/registrarkit/registrars/api_netim.py:509:	def get_host_list(self, domain: str, **kwargs) -> Tuple[Optional[List[DNSRecord]], Optional[str]]:
+src/registrarkit/registrars/api_netim.py:531:			if self._matches_rr_filters(rr, kwargs):
+src/registrarkit/registrars/api_netim.py:536:	def add_host(self, domain: str, **kwargs) -> Tuple[bool, Optional[str]]:
+src/registrarkit/registrars/api_netim.py:541:		rtype = str(kwargs.get("type", "A")).upper().strip()
+src/registrarkit/registrars/api_netim.py:542:		host = str(kwargs.get("name", "@")).lower().strip()
+src/registrarkit/registrars/api_netim.py:549:			"ttl": int(kwargs.get("ttl", 3600)),
+src/registrarkit/registrars/api_netim.py:550:			"priority": int(kwargs.get("priority", 10)) if rtype in ("MX", "SRV") else 0,
+src/registrarkit/registrars/api_netim.py:554:		value = str(kwargs.get("data", ""))
+src/registrarkit/registrars/api_netim.py:573:	def delete_host(self, domain: str, **kwargs) -> Tuple[bool, Optional[str]]:
+src/registrarkit/registrars/api_netim.py:578:		matches, err = self.get_host_list(clean, **kwargs)
+src/registrarkit/registrars/api_godaddy.py:51:		kwargs = {"headers": self._headers}
+src/registrarkit/registrars/api_godaddy.py:53:			kwargs["params"] = params
+src/registrarkit/registrars/api_godaddy.py:55:			kwargs["json"] = json_body
+src/registrarkit/registrars/api_godaddy.py:57:		resp, err = self._request_http(method, url, **kwargs)
+src/registrarkit/registrars/api_godaddy.py:257:	def check_domain(self, domain: str, **kwargs) -> Tuple[Optional[dict], Optional[str]]:
+src/registrarkit/registrars/api_godaddy.py:265:	def check_domains(self, domains: List[str], **kwargs) -> Tuple[Optional[List[dict]], Optional[str]]:
+src/registrarkit/registrars/api_godaddy.py:285:	def register_domain(self, domain: str, years: int = 1, **kwargs) -> Tuple[Optional[dict], Optional[str]]:
+src/registrarkit/registrars/api_godaddy.py:287:		contacts = kwargs.get("contacts")
+src/registrarkit/registrars/api_godaddy.py:295:			"privacy": bool(kwargs.get("privacy", False)),
+src/registrarkit/registrars/api_godaddy.py:296:			"renewAuto": bool(kwargs.get("auto_renew", True)),
+src/registrarkit/registrars/api_godaddy.py:302:		if "nameservers" in kwargs and kwargs["nameservers"]:
+src/registrarkit/registrars/api_godaddy.py:303:			payload["nameServers"] = [str(ns).lower().strip().rstrip(".") for ns in kwargs["nameservers"]]
+src/registrarkit/registrars/api_godaddy.py:304:		if "consent" in kwargs:
+src/registrarkit/registrars/api_godaddy.py:305:			payload["consent"] = kwargs["consent"]
+src/registrarkit/registrars/api_godaddy.py:322:	def renew_domain(self, domain: str, years: int = 1, **kwargs) -> Tuple[Optional[dict], Optional[str]]:
+src/registrarkit/registrars/api_godaddy.py:349:	def transfer_domain(self, domain: str, auth_code: str, **kwargs) -> Tuple[Optional[dict], Optional[str]]:
+src/registrarkit/registrars/api_godaddy.py:353:			"period": int(kwargs.get("years", 1)),
+src/registrarkit/registrars/api_godaddy.py:354:			"privacy": bool(kwargs.get("privacy", False)),
+src/registrarkit/registrars/api_godaddy.py:355:			"renewAuto": bool(kwargs.get("auto_renew", True)),
+src/registrarkit/registrars/api_godaddy.py:357:		if "consent" in kwargs:
+src/registrarkit/registrars/api_godaddy.py:358:			payload["consent"] = kwargs["consent"]
+src/registrarkit/registrars/api_godaddy.py:417:	def get_host_list(self, domain: str, **kwargs) -> Tuple[Optional[List[dict]], Optional[str]]:
+src/registrarkit/registrars/api_godaddy.py:427:			if not kwargs or self._matches_rr_filters(rr, kwargs):
+src/registrarkit/registrars/api_godaddy.py:432:	def add_host(self, domain: str, **kwargs) -> Tuple[bool, Optional[str]]:
+src/registrarkit/registrars/api_godaddy.py:433:		if "data" not in kwargs:
+src/registrarkit/registrars/api_godaddy.py:436:		rec_type = kwargs.get("type", "A").upper()
+src/registrarkit/registrars/api_godaddy.py:441:			"name": kwargs.get("name", "@").lower().strip() or "@",
+src/registrarkit/registrars/api_godaddy.py:443:			"data": kwargs["data"],
+src/registrarkit/registrars/api_godaddy.py:444:			"ttl": int(kwargs.get("ttl", 3600)),
+src/registrarkit/registrars/api_godaddy.py:447:			entry["priority"] = int(kwargs.get("priority", 10))
+src/registrarkit/registrars/api_godaddy.py:458:	def update_host(self, domain: str, **kwargs) -> Tuple[bool, Optional[str]]:
+src/registrarkit/registrars/api_godaddy.py:459:		if "data" not in kwargs:
+src/registrarkit/registrars/api_godaddy.py:463:		rec_type = kwargs.get("type", "A").upper()
+src/registrarkit/registrars/api_godaddy.py:467:		name = kwargs.get("name", "@").lower().strip() or "@"
+src/registrarkit/registrars/api_godaddy.py:469:			"data": kwargs["data"],
+src/registrarkit/registrars/api_godaddy.py:470:			"ttl": int(kwargs.get("ttl", 3600)),
+src/registrarkit/registrars/api_godaddy.py:473:			new_entry["priority"] = int(kwargs.get("priority", 10))
+src/registrarkit/registrars/api_godaddy.py:475:		if "old_data" in kwargs:
+src/registrarkit/registrars/api_godaddy.py:481:				if rr["data"] == kwargs["old_data"]:
+src/registrarkit/registrars/api_godaddy.py:500:	def delete_host(self, domain: str, **kwargs) -> Tuple[bool, Optional[str]]:
+src/registrarkit/registrars/api_godaddy.py:502:		if kwargs.get("type", "").upper() == "NS":
+src/registrarkit/registrars/api_godaddy.py:513:			if self._matches_rr_filters(rr, kwargs):

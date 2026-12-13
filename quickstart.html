@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quick Start — RegistrarKit</title>
+  <link rel="icon" href="favicon.ico" sizes="any" />
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <header class="site-nav">
+    <div class="nav-inner">
+      <a href="index.html" class="brand">
+        <span class="reg">registrar</span><span class="kit">kit</span>
+      </a>
+      <nav>
+        <ul class="nav-links">
+          <li><a href="index.html#features">Features</a></li>
+          <li><a href="index.html#registrars">Registrars</a></li>
+          <li><a href="index.html#compare">Compare</a></li>
+          <li><a href="quickstart.html" class="active">Quick Start</a></li>
+		  <li><a href="cli.html">CLI</a></li>
+          <li><a href="docs.html">Docs</a></li>
+          <li><a href="https://github.com/emailabuse-net/registrarkit" target="_blank" rel="noopener">GitHub</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <div class="docs-layout">
+    <!-- Sticky Sidebar -->
+    <aside class="docs-sidebar">
+      <div class="docs-nav-group">
+        <div class="docs-nav-title">Quick Start</div>
+        <ul>
+          <li><a href="#install">1. Install</a></li>
+          <li><a href="#credentials">2. Credentials</a></li>
+          <li><a href="#python">3. Python Quickstart</a></li>
+          <li><a href="#cli">4. CLI (<code>rk</code>) Usage</a></li>
+          <li><a href="#next-steps">Next Steps</a></li>
+        </ul>
+      </div>
+    </aside>
+
+    <!-- Main Quick Start Content -->
+    <article class="docs-content">
+      <span class="badge badge-orange" style="margin-bottom: 0.65rem;">QUICK START &middot; 2 MINUTES</span>
+      <h1>Up and Running with RegistrarKit</h1>
+      <p>
+        RegistrarKit requires Python 3.9+ and only installs <code>requests</code> by default.
+        Follow these steps to install the package, configure credentials, and run your first
+        domain and DNS operations.
+      </p>
+
+      <h2 id="install">1. Install</h2>
+      <p>Install the core library and <code>rk</code> CLI:</p>
+      <pre><code>pip install registrarkit</code></pre>
+
+      <p>Install optional extras only if you use registrars that require them:</p>
+      <pre><code>pip install "registrarkit[enom]"         # tldextract
+pip install "registrarkit[namecheap]"    # xmltodict, tldextract
+pip install "registrarkit[route53]"      # boto3
+pip install "registrarkit[all]"          # all optional dependencies</code></pre>
+
+      <h2 id="credentials">2. Configure Credentials (Optional)</h2>
+      <p>
+        For the <code>rk</code> CLI (or shared Python scripts), store credentials in
+        <code>~/.config/registrarkit/credentials.ini</code> (chmod <code>600</code>):
+      </p>
+      <pre><code>[porkbun]
+api_key = pk1_...
+api_secret = sk1_...
+
+[cloudflare]
+api_token = ...</code></pre>
+
+      <div class="callout">
+        <strong>Environment Variables:</strong> Credentials can also be supplied via
+        <code>REGISTRARKIT_&lt;PROVIDER&gt;_&lt;FIELD&gt;</code> environment variables (e.g.,
+        <code>REGISTRARKIT_PORKBUN_API_KEY</code>) or passed directly to <code>authenticate()</code>.
+      </div>
+
+      <h2 id="python">3. Python Quickstart</h2>
+      <p>Every method returns a <code>(data, error)</code> tuple and uses keyword-only credentials:</p>
+      <pre><code>import registrarkit
+
+with registrarkit.Registrar("porkbun") as reg:
+    ok, err = reg.authenticate(api_key="pk1_...", api_secret="sk1_...")
+    if err:
+        raise SystemExit(f"Auth failed: {err}")
+
+    # List domains
+    domains, err = reg.get_domain_list()
+    for d in domains:
+        print(d["name"], d["expires"], "locked=" + str(d["locked"]))
+
+    # Check domain availability
+    avail, err = reg.check_domain("example-available-domain.com")
+    if not err and avail["available"]:
+        print("Available!", avail["price"], avail["currency"])
+
+    # Manage DNS records
+    records, err = reg.get_host_list("example.com", type="A")
+    ok, err = reg.add_host(
+        "example.com",
+        type="TXT",
+        name="_dmarc",
+        data="v=DMARC1; p=none;",
+        ttl=3600,
+    )
+    ok, err = reg.delete_host("example.com", type="TXT", name="_dmarc")</code></pre>
+
+      <h2 id="cli">4. CLI (<code>rk</code>) Usage</h2>
+      <p>List supported registrars, inspect capabilities, and manage domains or DNS from the shell:</p>
+      <pre><code># List all supported registrars
+rk providers
+
+# Show supported operations for a registrar (no auth required)
+rk porkbun capabilities
+
+# List domains (table or --json)
+rk porkbun domains list
+rk porkbun --json domains info example.com
+
+# Manage nameservers
+rk porkbun ns list example.com
+rk porkbun ns set example.com ns1.example.net ns2.example.net
+
+# Manage DNS records and export a BIND zone file
+rk cloudflare dns list example.com --type MX
+rk cloudflare dns upsert example.com --type A --name www --data 192.0.2.10 --ttl 300
+rk cloudflare dns export example.com &gt; example.com.zone</code></pre>
+
+      <h2 id="next-steps">Next Steps</h2>
+      <ul>
+        <li><strong>Canonical Schemas:</strong> Review the normalized dict structures for domains, contacts, DNS records, and DNSSEC &rarr; <a href="docs.html#schemas">Canonical Schemas</a>.</li>
+        <li><strong>Rate Limiting &amp; Retries:</strong> Tune <code>TokenBucket</code> pacing and retry behavior &rarr; <a href="docs.html#rate-limiting">Rate Limiting</a>.</li>
+        <li><strong>Full API Reference:</strong> Explore all methods on <code>BaseRegistrar</code> &rarr; <a href="docs.html#api-overview">API Overview</a>.</li>
+      </ul>
+    </article>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div><strong>RegistrarKit</strong> &middot; Unified Domain &amp; DNS Toolkit &middot; &copy; 2026 Threat InSites Inc DBA EmailAbuse.Net</div>
+      <div><a href="docs.html">Full Documentation</a> &middot; <a href="index.html">&larr; Back to Home</a></div>
+    </div>
+  </footer>
+
+</body>
+</html>
